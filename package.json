@@ -1,0 +1,23 @@
+{
+  "name": "job-audit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "job-audit": "./dist-cli/cli.js"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "crawl": "tsx src/cli.ts crawl",
+    "bake": "tsx src/cli.ts bake",
+    "verify": "tsx src/cli.ts verify",
+    "inspect": "tsx src/cli.ts inspect"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
