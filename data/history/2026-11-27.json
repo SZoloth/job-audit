@@ -1,6 +1,6 @@
 {
   "date": "2026-11-27",
-  "generatedAt": "2026-11-27T14:54:12.977Z",
+  "generatedAt": "2026-11-27T14:58:48.113Z",
   "totalJobs": 20239,
   "companies": [
     {
@@ -461,7 +461,7 @@
       "evergreen": 11,
       "reposted": 0,
       "usCompPct": 68,
-      "sha256": "795a235ccfe6c9795dbd64ce63d44b7ac87467460b7baec27c07cde4ca825cbb"
+      "sha256": "427dbd39ed3766608649d3ba076cb5c703614d827f5f44fc45936a5decb251c0"
     },
     {
       "slug": "suno",
@@ -691,7 +691,7 @@
       "evergreen": 1,
       "reposted": 0,
       "usCompPct": 11,
-      "sha256": "c61106239b1f1c5eb9ea5ab4f08ab61dd8a81832b0284f98f90aff64c1ba81cb"
+      "sha256": "93b20eb371162d415ecfa3f919a702fd9adc511b2db5038bf83c5d35deeef248"
     },
     {
       "slug": "zip",
