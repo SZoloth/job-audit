@@ -1,6 +1,6 @@
 # Launch Playbook — Job Board Audit
 
-Live tool: `https://job-audit-preview.vercel.app`
+Live tool: `https://jobs.samzoloth.com`
 Dataset verified: `2026-11-27` · **92 companies · 20,239 live roles** (Greenhouse, Ashby, Lever public JSON)
 
 ---
@@ -54,6 +54,6 @@ Every company row links directly to its timestamped SHA-256 JSON receipt.
 
 You can also paste **any** Greenhouse, Ashby, or Lever job URL at the top to grade that exact role live (age in days, Fresh vs. Stale vs. Evergreen, refresh delta, and pay-band spread).
 
-Try it here (zero login, zero tracking): https://job-audit-preview.vercel.app
+Try it here (zero login, zero tracking): https://jobs.samzoloth.com
 
 Reply with any company or custom career board you want added next.
