@@ -118,6 +118,8 @@ function runBake(): void {
   const html = bakeHtml(dataset);
   mkdirSync(join(DIST_DIR, "receipts"), { recursive: true });
   writeFileSync(join(DIST_DIR, "index.html"), html, "utf8");
+  const ogSrc = join(ROOT, "assets", "cards", "01-overview.png");
+  if (existsSync(ogSrc)) copyFileSync(ogSrc, join(DIST_DIR, "og.png"));
 
   for (const c of dataset.companies) {
     const src = join(ROOT, "data", c.receipt.relPath);

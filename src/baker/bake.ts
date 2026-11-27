@@ -287,6 +287,18 @@ export function bakeHtml(dataset: BakedDataset): string {
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Job Board Audit — Public ATS Receipts</title>
 <meta name="description" content="${dataset.totalJobs.toLocaleString("en-US")} live roles across ${dataset.companies.length} tech companies audited directly from public Greenhouse, Ashby, and Lever JSON.">
+<link rel="canonical" href="https://jobs.samzoloth.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jobs.samzoloth.com/">
+<meta property="og:title" content="Job Board Audit — ${dataset.totalJobs.toLocaleString("en-US")} live tech jobs audited">
+<meta property="og:description" content="Stale roles (90–364d), evergreen pipelines, and salary-band spreads across ${dataset.companies.length} tech companies, straight from public ATS JSON with SHA-256 receipts.">
+<meta property="og:image" content="https://jobs.samzoloth.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Job Board Audit — ${dataset.totalJobs.toLocaleString("en-US")} live tech jobs audited">
+<meta name="twitter:description" content="Check any Greenhouse, Ashby, or Lever job URL before you apply.">
+<meta name="twitter:image" content="https://jobs.samzoloth.com/og.png">
 <meta name="color-scheme" content="light dark">
 <style>
 :root{--canvas:#f4f2ed;--surface:#fff;--ink:#171614;--muted:#625e57;--trapbg:#f8e7e2;--trapink:#9b2c1a;--warnbg:#f7efd8;--warnink:#7c5600;--infobg:#e5ecf8;--infoink:#1d428a;--okbg:#e3f1e8;--okink:#1c5f36;--line:#e8e4dc;--chip:#e9e6df;--accent:#2f4cf5}
