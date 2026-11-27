@@ -215,13 +215,44 @@ const CLIENT_ES5 = `(function () {
             return;
           }
           var cls = d.verdict === 'Fresh' ? 'ok' : (d.verdict === 'Evergreen Pipeline' ? 'info' : 'trap');
-          var lines = [];
-          lines.push('<div class="gh"><strong>' + d.title + '</strong><span class="w ' + cls + '">' + d.verdict + '</span></div>');
-          lines.push('<p class="how">' + d.summary + '</p>');
-          if (d.salaryText) lines.push('<p class="how">Pay range: <b>' + d.salaryText + '</b></p>');
-          lines.push('<p class="meta"><span>Board: ' + d.companyStats + '</span><a href="' + d.sourceUrl + '" target="_blank" rel="noopener">Live ATS JSON</a></p>');
           out.className = 'grade';
-          out.innerHTML = lines.join('');
+          while (out.firstChild) out.removeChild(out.firstChild);
+
+          var hdr = document.createElement('div');
+          hdr.className = 'gh';
+          var st = document.createElement('strong');
+          st.textContent = d.title || 'Untitled role';
+          var bd = document.createElement('span');
+          bd.className = 'w ' + cls;
+          bd.textContent = d.verdict || '';
+          hdr.appendChild(st);
+          hdr.appendChild(bd);
+          out.appendChild(hdr);
+
+          var p1 = document.createElement('p');
+          p1.className = 'how';
+          p1.textContent = d.summary || '';
+          out.appendChild(p1);
+
+          if (d.salaryText) {
+            var p2 = document.createElement('p');
+            p2.className = 'how';
+            p2.textContent = 'Pay range: ' + d.salaryText;
+            out.appendChild(p2);
+          }
+
+          var meta = document.createElement('p');
+          meta.className = 'meta';
+          var sp = document.createElement('span');
+          sp.textContent = 'Board: ' + (d.companyStats || '');
+          var lk = document.createElement('a');
+          lk.href = d.sourceUrl;
+          lk.target = '_blank';
+          lk.rel = 'noopener';
+          lk.textContent = 'Live ATS JSON';
+          meta.appendChild(sp);
+          meta.appendChild(lk);
+          out.appendChild(meta);
         })
         .catch(function () {
           out.className = 'grade err';

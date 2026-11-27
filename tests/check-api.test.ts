@@ -26,8 +26,10 @@ describe("parseJobUrl (/api/check)", () => {
     });
   });
 
-  it("rejects non-ATS URLs cleanly", () => {
+  it("rejects non-ATS, spoofed-host, and invalid-slug URLs cleanly", () => {
     expect(parseJobUrl("https://example.com/jobs/123")).toBeNull();
+    expect(parseJobUrl("https://evil-greenhouse.io/vercel/jobs/123")).toBeNull();
+    expect(parseJobUrl("https://jobs.ashbyhq.com/bad..slug/123")).toBeNull();
     expect(parseJobUrl("not-a-url")).toBeNull();
   });
 });

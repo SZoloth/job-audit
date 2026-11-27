@@ -1,6 +1,14 @@
 // Vercel Serverless Function: GET /api/check?url=<greenhouse|ashby|lever job URL>
 // Zero external dependencies; reads public ATS JSON directly.
 
+const ALLOWED_GH_HOSTS = new Set([
+  "boards.greenhouse.io",
+  "job-boards.greenhouse.io",
+  "boards.eu.greenhouse.io",
+  "job-boards.eu.greenhouse.io",
+]);
+const SAFE_TOKEN = /^[a-z0-9_-]{1,100}$/i;
+
 export function parseJobUrl(raw) {
   let u;
   try {
@@ -8,23 +16,29 @@ export function parseJobUrl(raw) {
   } catch {
     return null;
   }
+  if (u.protocol !== "https:" && u.protocol !== "http:") return null;
   const host = u.hostname.toLowerCase();
   const parts = u.pathname.split("/").filter(Boolean);
 
-  // Greenhouse: boards.greenhouse.io/<slug>/jobs/<id> or job-boards.greenhouse.io/<slug>/jobs/<id>
-  if (host.includes("greenhouse.io")) {
+  if (ALLOWED_GH_HOSTS.has(host)) {
     const jobsIdx = parts.indexOf("jobs");
-    if (jobsIdx >= 1 && parts[jobsIdx + 1]) {
-      return { provider: "greenhouse", slug: parts[jobsIdx - 1], jobId: parts[jobsIdx + 1] };
+    const slug = jobsIdx >= 1 ? parts[jobsIdx - 1] : null;
+    const jobId = jobsIdx >= 1 ? parts[jobsIdx + 1] : null;
+    if (slug && jobId && SAFE_TOKEN.test(slug) && SAFE_TOKEN.test(jobId)) {
+      return { provider: "greenhouse", slug, jobId };
     }
   }
-  // Ashby: jobs.ashbyhq.com/<slug>/<uuid>
   if (host === "jobs.ashbyhq.com" && parts.length >= 2) {
-    return { provider: "ashby", slug: parts[0], jobId: parts[1] };
+    const [slug, jobId] = parts;
+    if (SAFE_TOKEN.test(slug) && SAFE_TOKEN.test(jobId)) {
+      return { provider: "ashby", slug, jobId };
+    }
   }
-  // Lever: jobs.lever.co/<slug>/<uuid>
   if (host === "jobs.lever.co" && parts.length >= 2) {
-    return { provider: "lever", slug: parts[0], jobId: parts[1] };
+    const [slug, jobId] = parts;
+    if (SAFE_TOKEN.test(slug) && SAFE_TOKEN.test(jobId)) {
+      return { provider: "lever", slug, jobId };
+    }
   }
   return null;
 }
@@ -89,6 +103,7 @@ export default async function handler(req, res) {
 
   try {
     const r = await fetch(sourceUrl, {
+      signal: AbortSignal.timeout(8000),
       headers: { "User-Agent": "job-audit-grader/0.2", Accept: "application/json" },
     });
     if (!r.ok) {
@@ -157,9 +172,9 @@ export default async function handler(req, res) {
               : "Fresh";
 
     const parts = [];
-    if (age !== null) parts.push(`Open <b>${age} days</b> (published ${escHtml(pubIso?.slice(0, 10) || "?")}).`);
+    if (age !== null) parts.push(`Open ${age} days (published ${pubIso?.slice(0, 10) || "?"}).`);
     if (refreshDelta !== null && refreshDelta >= 60) {
-      parts.push(`Refreshed <b>${refreshDelta} days</b> after first publish.`);
+      parts.push(`Refreshed ${refreshDelta} days after first publish.`);
     }
     const salaryText = salary
       ? `$${Math.round(salary.min / 1000)}k–$${Math.round(salary.max / 1000)}k USD (${salary.spread}% band spread)`
@@ -170,7 +185,7 @@ export default async function handler(req, res) {
       provider,
       slug,
       jobId,
-      title: escHtml(title),
+      title,
       verdict,
       ageDays: age,
       refreshDeltaDays: refreshDelta,

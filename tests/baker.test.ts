@@ -87,5 +87,6 @@ describe("bakeHtml invariants", () => {
     const js = scriptMatch![1]!;
     expect(js).not.toMatch(/\b(const|let)\s+/);
     expect(js).not.toContain("=>");
+    expect(js).not.toContain("innerHTML");
   });
 });
