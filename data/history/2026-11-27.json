@@ -1,37 +1,37 @@
 {
   "date": "2026-11-27",
-  "generatedAt": "2026-11-27T14:58:48.113Z",
-  "totalJobs": 20239,
+  "generatedAt": "2026-11-27T20:29:52.421Z",
+  "totalJobs": 20250,
   "companies": [
     {
       "slug": "spacex",
       "provider": "greenhouse",
-      "jobs": 2889,
+      "jobs": 2890,
       "stale": 1120,
       "evergreen": 0,
       "reposted": 1525,
       "usCompPct": 1,
-      "sha256": "3f8b9ca00616f5fa0b0371b53dbc85a33ae97d9dca794b32b03ebded7ac0187f"
+      "sha256": "43d3d12f973b93f671f915d75f33943b97b2a634857dceb65965358f41856206"
     },
     {
       "slug": "andurilindustries",
       "provider": "greenhouse",
-      "jobs": 2599,
-      "stale": 857,
+      "jobs": 2598,
+      "stale": 858,
       "evergreen": 173,
       "reposted": 1295,
       "usCompPct": 90,
-      "sha256": "cf7903daa75441ede58b9f97f6aad357b4a9f261217efac33d736ba8bc895197"
+      "sha256": "4b9c184f99042bf697828cb5c064d3ca742effd589afef5cbfe97b852c4f3435"
     },
     {
       "slug": "databricks",
       "provider": "greenhouse",
-      "jobs": 882,
-      "stale": 306,
+      "jobs": 889,
+      "stale": 307,
       "evergreen": 160,
-      "reposted": 541,
+      "reposted": 542,
       "usCompPct": 93,
-      "sha256": "6ad4fb2a600e726b7063e931e39bd6c835b83226da7e0becc4d1d66838a67391"
+      "sha256": "ce4c8c05f43b69473ced6aacdf1329efc069f5ea029700a6fe08a1a7cb510160"
     },
     {
       "slug": "openai",
@@ -41,7 +41,7 @@
       "evergreen": 50,
       "reposted": 0,
       "usCompPct": 100,
-      "sha256": "630c4ec3402fc85a3bb6ca7e50dca2024449de4268eca31cb5013895cbd5a30d"
+      "sha256": "90d92699f1e3051b13924cafa9ed3d0771bb54a778333033b93c83efb6cf286d"
     },
     {
       "slug": "anthropic",
@@ -51,17 +51,17 @@
       "evergreen": 37,
       "reposted": 176,
       "usCompPct": 99,
-      "sha256": "acc2f99974b49067c6d8e77dd7268fc9e52d301180ccc9fb2ddaa3b766225825"
+      "sha256": "037cfb39994dfe29d5d16ed261f6f58b9074cc9be58d9b0cbb8f162203810657"
     },
     {
       "slug": "stripe",
       "provider": "greenhouse",
-      "jobs": 765,
+      "jobs": 771,
       "stale": 168,
       "evergreen": 28,
-      "reposted": 305,
-      "usCompPct": 2,
-      "sha256": "0e6240d47e2479861b769d2adc87041a7039da19a2d34ecec595f8296648dc33"
+      "reposted": 306,
+      "usCompPct": 4,
+      "sha256": "113bd5248bdd27cdb117a84db553200078edcf364ff79cbbd4d57bfb1eb5c2db"
     },
     {
       "slug": "datadog",
@@ -71,7 +71,7 @@
       "evergreen": 54,
       "reposted": 194,
       "usCompPct": 100,
-      "sha256": "1a1f9fbd94f015a1788b6a9fc19628f41d5ac28c205d41e40e99b95e89c15631"
+      "sha256": "002ca046026056475d73e8f798ca5127133f32972d4a8119e1c79dcda1a6f3f3"
     },
     {
       "slug": "cloudflare",
@@ -81,7 +81,7 @@
       "evergreen": 17,
       "reposted": 189,
       "usCompPct": null,
-      "sha256": "fd22a8474a97f0cf46f631486bd0f55a5d9783db08490a92ed5cf532ed0430e3"
+      "sha256": "73795090c8146e5d68ceadd5cd9a5a39cf666ce52464a7d343d68658145a16b9"
     },
     {
       "slug": "waymo",
@@ -91,7 +91,7 @@
       "evergreen": 14,
       "reposted": 152,
       "usCompPct": 82,
-      "sha256": "8607bfd290e7c82483461313da7ebeab6bcc013c1ebb85cba6b3bc9ae8499e34"
+      "sha256": "23e51b65657ff4ddf6abb99773ae4e6c4ff8e1c9786c450d5ad585d15489694f"
     },
     {
       "slug": "doordashusa",
@@ -101,7 +101,7 @@
       "evergreen": 65,
       "reposted": 196,
       "usCompPct": 69,
-      "sha256": "4fc35ab4da07d05fe9d13cdd2313edd08361b884171e9c772e8f120eab75d966"
+      "sha256": "ce8cfe5cbfd4177bdd3458de0c8fdc5c46b70c3d4b1b0774554d0c3d1ae2a0cf"
     },
     {
       "slug": "xai",
@@ -111,27 +111,27 @@
       "evergreen": 26,
       "reposted": 173,
       "usCompPct": 35,
-      "sha256": "29f3194680c50eab143c9e1aa5f4985e52718f75c40458d7546623d358bc572d"
+      "sha256": "c947150ae07467a3e26a3c949e1c0e377e898a9a6b951b6b3cff17a38838ea7a"
     },
     {
       "slug": "mongodb",
       "provider": "greenhouse",
-      "jobs": 425,
-      "stale": 102,
+      "jobs": 424,
+      "stale": 101,
       "evergreen": 29,
-      "reposted": 183,
+      "reposted": 182,
       "usCompPct": 87,
-      "sha256": "5701a2128b3421aa603e97c94d3edcfe508b43fac0a591b5f7792ca976e0f504"
+      "sha256": "0fbd412e1b5419dd15ef146b091340d1420a0247dc622d80619f1e71592c23b0"
     },
     {
       "slug": "harvey",
       "provider": "ashby",
-      "jobs": 389,
+      "jobs": 387,
       "stale": 98,
       "evergreen": 8,
       "reposted": 0,
       "usCompPct": 100,
-      "sha256": "eebbe2ace478976111294db6e110a86c2f12b11a04b45c02debf5910ad160282"
+      "sha256": "2de99408e72d34fbcd9e2d329945c8d07554e867f8a671995c06bb1246024346"
     },
     {
       "slug": "elastic",
@@ -141,7 +141,7 @@
       "evergreen": 0,
       "reposted": 79,
       "usCompPct": 95,
-      "sha256": "68faf9cbf7bccf63ad7942f341ecb43c05bb22eccbed8579d8e0a29d4ef595f1"
+      "sha256": "e9a3fdab9af62277d3ea6da1899480266e1ccad1189ab7de135608948c8876e6"
     },
     {
       "slug": "brex",
@@ -151,7 +151,7 @@
       "evergreen": 9,
       "reposted": 82,
       "usCompPct": 96,
-      "sha256": "d34cbdadbb29601f8bb5911c6865517a6dbfa66015660826486acd74dc65c8df"
+      "sha256": "6155d1ee334f5d0d0ac1eb30e1c51287bd8cce66e5824047a3faccf93423450c"
     },
     {
       "slug": "roblox",
@@ -159,9 +159,9 @@
       "jobs": 259,
       "stale": 75,
       "evergreen": 4,
-      "reposted": 120,
+      "reposted": 123,
       "usCompPct": 96,
-      "sha256": "9c077f2d746183c70c2d4122161bcd67803f1fe8de7ab54ae96d288091df6236"
+      "sha256": "0065be2d2abcc1c1029a38765d9c542dd3fe5db94e2aed05d9f415cdbc2d7e32"
     },
     {
       "slug": "okta",
@@ -171,7 +171,7 @@
       "evergreen": 11,
       "reposted": 109,
       "usCompPct": 97,
-      "sha256": "a27a0a275e3fa3a3e99059a09cab10ed4ff0818685a456eb1c0ee863dfa79af4"
+      "sha256": "8763f312350110e83fdda086084f823a251b03eb2d48f29c6e7448b9fb3c4af2"
     },
     {
       "slug": "crusoe",
@@ -211,17 +211,17 @@
       "evergreen": 1,
       "reposted": 79,
       "usCompPct": 84,
-      "sha256": "73e30bd5a8a89c28bfe19a1c633c8d60acde8e227744fd4cecb2e5a8a1d3801f"
+      "sha256": "19d94a7efaf78f07cea686d47e83af4b40a8f2b3d6c5e78e1b4955847baa221a"
     },
     {
       "slug": "toast",
       "provider": "greenhouse",
-      "jobs": 300,
+      "jobs": 298,
       "stale": 70,
       "evergreen": 1,
       "reposted": 67,
       "usCompPct": 98,
-      "sha256": "8da5069e0b49388c5ebec9b41d6f83c8278af6cb649fcbaffc27d7da7b7b2ab1"
+      "sha256": "63cf1ca109e839025c05f10952b37141dbc4023d6825729d4381936528a561e1"
     },
     {
       "slug": "scaleai",
@@ -231,27 +231,27 @@
       "evergreen": 23,
       "reposted": 107,
       "usCompPct": 90,
-      "sha256": "81ad0ce21bf1709314229bf48f2aea2f8fe91bdfa888cc2de2984c02dfa3d514"
+      "sha256": "c2c0d09178dadf912ea6c1524610c2bc63f8ed6372c8d4ba931d4a6c670e4837"
     },
     {
       "slug": "samsara",
       "provider": "greenhouse",
-      "jobs": 293,
+      "jobs": 295,
       "stale": 62,
       "evergreen": 4,
       "reposted": 80,
       "usCompPct": 79,
-      "sha256": "24021408e091281cbf61e4136de1d0555097bd5fe2bf10923f12c0683dae1776"
+      "sha256": "2bc8e86e12f045d003a7fc755edabcebac1d36bfe618be8e89f11410f1af0cb1"
     },
     {
       "slug": "cognition",
       "provider": "ashby",
-      "jobs": 116,
+      "jobs": 120,
       "stale": 62,
       "evergreen": 8,
       "reposted": 0,
       "usCompPct": 18,
-      "sha256": "d623665bfcd154a8faa291141537a2f90c5832053996c81bb313bdbe18b116fb"
+      "sha256": "3d6a0bd6e18c7f2ca1495c1548c148036eb94cb05c50f2908cae329d4edb9b5d"
     },
     {
       "slug": "notion",
@@ -271,7 +271,7 @@
       "evergreen": 0,
       "reposted": 54,
       "usCompPct": 17,
-      "sha256": "9ef8a028afc12dd1c4c18990776d03ab809ab0222ccf0688043d72cee8dc5116"
+      "sha256": "5f4426feb2744e42515eec72a0e76961cfe712f233595e33019ebac28dae4859"
     },
     {
       "slug": "ramp",
@@ -301,7 +301,7 @@
       "evergreen": 2,
       "reposted": 58,
       "usCompPct": 81,
-      "sha256": "e11b165730654c02bd98ebd1dbf01c01fa7c25f636590c198dc38032dba1a07b"
+      "sha256": "cee43625ea0a13232b2a09582eac519b044c52957732d3a7c2a2496d77067909"
     },
     {
       "slug": "block",
@@ -311,7 +311,7 @@
       "evergreen": 1,
       "reposted": 76,
       "usCompPct": 82,
-      "sha256": "d34b8caaa0d52fbdfed5f6b1eb77704ecd1a7966d179b61afd0f1ec786da60ec"
+      "sha256": "a869bec650783cefe084f0d7e3cad40133b96299635abb60dffe874504812a88"
     },
     {
       "slug": "reddit",
@@ -321,17 +321,17 @@
       "evergreen": 7,
       "reposted": 68,
       "usCompPct": 99,
-      "sha256": "b4816e98dd0f71b7950048ee523a0216406a6f00b1579f02df9837eeeb1b8880"
+      "sha256": "ff2359d904f684513d33ea4e735fc0d22b222567d7f53e4c5a9f60ef67c0d6a3"
     },
     {
       "slug": "airbnb",
       "provider": "greenhouse",
-      "jobs": 201,
+      "jobs": 200,
       "stale": 39,
       "evergreen": 4,
       "reposted": 49,
       "usCompPct": 98,
-      "sha256": "3fd03f4efdb065962b030fd8c0418a42ba13a1d3538bd46f89991e9b0657a16d"
+      "sha256": "4a8e6ca9b511bf6ad979c07e1d41f39ac3c6735c0e72320a091bb99ac234a8a0"
     },
     {
       "slug": "plaid",
@@ -351,37 +351,37 @@
       "evergreen": 25,
       "reposted": 62,
       "usCompPct": 97,
-      "sha256": "8b981be4a911a38bbfdecea1c750884c03d23a5c5240a3e8020d01b2fbac0815"
+      "sha256": "876ce316f1a9c2abcf265484463526251af91cbadee456e1a543ca30b8246328"
     },
     {
       "slug": "mercor",
       "provider": "ashby",
-      "jobs": 108,
+      "jobs": 109,
       "stale": 36,
       "evergreen": 1,
       "reposted": 0,
-      "usCompPct": 92,
-      "sha256": "c5d4f79c7ae9bee1b9829257143f0c56eb63ccdaaf0727c332dc913fa9962739"
+      "usCompPct": 93,
+      "sha256": "0f1b782d59bac314396deaab9c534537fe7690c1a7069e17acf06aff3f1fe384"
     },
     {
       "slug": "figma",
       "provider": "greenhouse",
-      "jobs": 141,
-      "stale": 35,
+      "jobs": 140,
+      "stale": 34,
       "evergreen": 21,
-      "reposted": 57,
+      "reposted": 56,
       "usCompPct": 89,
-      "sha256": "90c18a1e826f730e94644f1a1940d25bac4706bdb49223eb0b8d86ce0ca6cf65"
+      "sha256": "9bcf1c129dc80b51dc3fd855af2d78fd08ade02b547fe97b0aac4e41e07f014f"
     },
     {
       "slug": "vercel",
       "provider": "greenhouse",
-      "jobs": 86,
+      "jobs": 85,
       "stale": 34,
       "evergreen": 9,
       "reposted": 45,
-      "usCompPct": 81,
-      "sha256": "d89064d873115cee6d380a2077d43810f46632c510d5b20e1da5cbaa0fe1ee5f"
+      "usCompPct": 82,
+      "sha256": "d5946b3b8c09187174576255e99e17e9c547b07fa9649d8b390aecb593381253"
     },
     {
       "slug": "gitlab",
@@ -391,27 +391,27 @@
       "evergreen": 0,
       "reposted": 46,
       "usCompPct": 93,
-      "sha256": "aeee0f44963437be3e90f1d59018a7ea13e1fe31d8b0a2974f8a7e68fae8adae"
-    },
-    {
-      "slug": "intercom",
-      "provider": "greenhouse",
-      "jobs": 134,
-      "stale": 31,
-      "evergreen": 32,
-      "reposted": 72,
-      "usCompPct": 100,
-      "sha256": "c5f6fca8eb8b5c3aa8d1f72fa9a5cd2ab75cdc0766df5ba85771d5725488cd00"
+      "sha256": "5414edebe44325f607dfe70f9001a482245ee4a088d5bdf0e67660016d36847d"
     },
     {
       "slug": "baseten",
       "provider": "ashby",
       "jobs": 112,
-      "stale": 31,
+      "stale": 32,
       "evergreen": 9,
       "reposted": 0,
       "usCompPct": 97,
       "sha256": "b4d44087f6479bbe0d9e1b7a3821afe243b9af2dceee22cb60887bbdf7fbe7b7"
+    },
+    {
+      "slug": "intercom",
+      "provider": "greenhouse",
+      "jobs": 135,
+      "stale": 31,
+      "evergreen": 32,
+      "reposted": 72,
+      "usCompPct": 100,
+      "sha256": "71028dcd028fc64482e4308831f45deeb002b2a4c964d03988699bd5e8237c01"
     },
     {
       "slug": "robinhood",
@@ -421,17 +421,17 @@
       "evergreen": 7,
       "reposted": 38,
       "usCompPct": 86,
-      "sha256": "158881c8c66826fd02d035021086f7117f68fcf368d3f21e50d8ee1df904d2f2"
+      "sha256": "efcfaa070c13d3ea3780966a15e200ed79f7fc90e2973037d9a8f8484cf0d8c5"
     },
     {
       "slug": "klaviyo",
       "provider": "greenhouse",
-      "jobs": 123,
+      "jobs": 124,
       "stale": 29,
       "evergreen": 0,
       "reposted": 40,
       "usCompPct": 98,
-      "sha256": "6de795ce32dc23676e513b2f3f87c16ea5de929fb2fba75824d53289c4414332"
+      "sha256": "e0cdb8a6090e0bf3b6a98438133c032845196a0b25b365157c33c7568bdf538e"
     },
     {
       "slug": "langchain",
@@ -446,22 +446,22 @@
     {
       "slug": "lyft",
       "provider": "greenhouse",
-      "jobs": 144,
+      "jobs": 143,
       "stale": 27,
       "evergreen": 0,
-      "reposted": 31,
+      "reposted": 30,
       "usCompPct": 82,
-      "sha256": "735849cb585f5e183e458a32cfc32f42967e01c6e7bd342d24e024d8d2802e79"
+      "sha256": "fa66bba8ac23e497645041649b9396aa110ddb4ea3f5c0def6f7025a7f09ac02"
     },
     {
       "slug": "cohere",
       "provider": "ashby",
-      "jobs": 122,
+      "jobs": 120,
       "stale": 27,
       "evergreen": 11,
       "reposted": 0,
-      "usCompPct": 68,
-      "sha256": "427dbd39ed3766608649d3ba076cb5c703614d827f5f44fc45936a5decb251c0"
+      "usCompPct": 72,
+      "sha256": "2dd4c8eaecdf64f486b28902d71ea6c8958bbbb2a639ec116ebf22ddcea2db45"
     },
     {
       "slug": "suno",
@@ -481,7 +481,7 @@
       "evergreen": 0,
       "reposted": 25,
       "usCompPct": 93,
-      "sha256": "e9db4531db47d90af4e576966a3cc717ded19e53773b39960b46069b0cabc9e2"
+      "sha256": "0e7d4863e166fb173ea98e482b5e82b373f76137c3f5fb7d73e7a1fd7e7ef942"
     },
     {
       "slug": "instacart",
@@ -491,7 +491,7 @@
       "evergreen": 3,
       "reposted": 23,
       "usCompPct": 88,
-      "sha256": "2aae8df45e5fc95133ec5ca7ac6af0b87d986d98817d1ecbee8898b20f1af620"
+      "sha256": "e081f35636c795ca65cf4ba15a89493d0f2a8ab166ccf33564077148d635355e"
     },
     {
       "slug": "grafanalabs",
@@ -501,7 +501,7 @@
       "evergreen": 1,
       "reposted": 26,
       "usCompPct": 82,
-      "sha256": "990e585d005d962a0ba8b610c88945725f2f2176f6c1155b5c8b8ef9b0d26d16"
+      "sha256": "1dd511a9357d5cd56e1f8a371d9b62c416340b0f9cc166be4b2765b73f9474fc"
     },
     {
       "slug": "gusto",
@@ -521,7 +521,7 @@
       "evergreen": 10,
       "reposted": 38,
       "usCompPct": 83,
-      "sha256": "8dab9229943e0b3b527f4ef3601184ba01a35b95cc5787bb9a2d5b01ed331530"
+      "sha256": "ba8fc97468ed955980f10f46b4d736f99eaf3d7369194d41c718147f6fb4a73c"
     },
     {
       "slug": "asana",
@@ -531,7 +531,7 @@
       "evergreen": 3,
       "reposted": 23,
       "usCompPct": 100,
-      "sha256": "349a7f8184df39650aa46182498ce104d77a5fb0be1734e7f79779f4560c61f6"
+      "sha256": "257ea4adb843fcb484cca82e6ea869b84a2210d3747670924d973ee28471bb09"
     },
     {
       "slug": "carta",
@@ -541,7 +541,7 @@
       "evergreen": 12,
       "reposted": 48,
       "usCompPct": 52,
-      "sha256": "b7c208881d2e935526036c20bce51c7f9702b46432bcb50d411f1ddc1c87fb1f"
+      "sha256": "92742bf799f334a3a765286ba032253fcd2299aa920fea605c8dee9bf901f067"
     },
     {
       "slug": "ro",
@@ -576,32 +576,32 @@
     {
       "slug": "elevenlabs",
       "provider": "ashby",
-      "jobs": 108,
+      "jobs": 109,
       "stale": 17,
       "evergreen": 1,
       "reposted": 0,
       "usCompPct": 0,
-      "sha256": "21b9f570298e7ab757274b733ab0931c2e9f664fa777e4ec8ffaa896c04dadf7"
+      "sha256": "e16f282d7e6e8e12a42d99d062cd6b5ef8effc8258c443250949ebf96565a5fb"
     },
     {
       "slug": "spotify",
       "provider": "lever",
-      "jobs": 97,
+      "jobs": 98,
       "stale": 17,
       "evergreen": 0,
       "reposted": 0,
       "usCompPct": 67,
-      "sha256": "e76742b35bd1740bcfa378e7b13d375384396dbafac3864b38f87132fad84f66"
+      "sha256": "6860a57feab65bcf5d5045249a44c1cb527ee1fb31498e3a2ee694713b867158"
     },
     {
       "slug": "chime",
       "provider": "greenhouse",
-      "jobs": 77,
+      "jobs": 76,
       "stale": 17,
       "evergreen": 0,
       "reposted": 20,
       "usCompPct": 99,
-      "sha256": "5318fdff7cfd5dae2fbe272b2ee1f75500b2f59b255b6eaaec2eb66365a5be09"
+      "sha256": "1f3ccc1b89d42f1f8fec14a00a4d17a44c676982725da63cfef2ef62ecb07631"
     },
     {
       "slug": "modal",
@@ -621,7 +621,7 @@
       "evergreen": 1,
       "reposted": 22,
       "usCompPct": 63,
-      "sha256": "e7102d352b982f6ae5e81a266887be7be5db4ec41ecb11e861a8bad2bdcc16d6"
+      "sha256": "97415f7dcdba492ec5e35dec8553de1b1d95c1cf42444edaad4ac8598881cd22"
     },
     {
       "slug": "linear",
@@ -636,12 +636,12 @@
     {
       "slug": "chainguard",
       "provider": "greenhouse",
-      "jobs": 105,
+      "jobs": 104,
       "stale": 13,
       "evergreen": 2,
       "reposted": 17,
-      "usCompPct": 65,
-      "sha256": "5ac4c7f230a3e56095b31a3e17aedbb7a0ccc76a05a1a3bbdb05d4a6c66e25f8"
+      "usCompPct": 64,
+      "sha256": "27dabe733e50fb5f9d9a1a453d3105852ee5105ca2da6c53d23bc29c9d6a0139"
     },
     {
       "slug": "lambda",
@@ -731,7 +731,7 @@
       "evergreen": 0,
       "reposted": 14,
       "usCompPct": 100,
-      "sha256": "3184bf7d7dd1c7d88c5e5cf8cfdf8b5054e2d28c358a25c9c2bbfcfc8c47b73f"
+      "sha256": "bbad2960cbc56ec11426970581aed8890a39d285e9f3db987e775454d3dea8b7"
     },
     {
       "slug": "character",
@@ -826,12 +826,12 @@
     {
       "slug": "revenuecat",
       "provider": "ashby",
-      "jobs": 10,
+      "jobs": 11,
       "stale": 3,
       "evergreen": 0,
       "reposted": 0,
       "usCompPct": 100,
-      "sha256": "fe19269a2de8ea5649707909503ca5a663642d64ecd06d5a6770b4a6c4d230a2"
+      "sha256": "e92b566f862426cd6f0e09f63355ce0e13e9abaef55e6d7f3ae5e3ccd3ea4e6a"
     },
     {
       "slug": "dropbox",
@@ -841,7 +841,7 @@
       "evergreen": 2,
       "reposted": 6,
       "usCompPct": 100,
-      "sha256": "1ea3a8c414e619ec2cccc6e95bb64abb641f11cd83a5d2336ef1d9e43640a53b"
+      "sha256": "42f68378c07cf390e1965b89a479718a5c5888c2d9a0f34d1e88a64919d6a193"
     },
     {
       "slug": "substack",
@@ -906,12 +906,12 @@
     {
       "slug": "coursera",
       "provider": "greenhouse",
-      "jobs": 35,
+      "jobs": 34,
       "stale": 0,
       "evergreen": 0,
       "reposted": 2,
-      "usCompPct": 73,
-      "sha256": "2243e8f93c1fda330a08ca647e6e03a9d98f736bca772fd6cd78013ccf6de921"
+      "usCompPct": 70,
+      "sha256": "9336b516b5d5651bcb5f93b4e201cd73d9a620636142185bd2fed79e76e91e58"
     },
     {
       "slug": "hightouch",
