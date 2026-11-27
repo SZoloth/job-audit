@@ -12,41 +12,53 @@ function esc(s: string): string {
 
 function summarizeCompany(c: CompanyAudit): string {
   const parts: string[] = [];
-  if (c.stale90Count > 0) {
-    const pct = c.jobsCount > 0 ? Math.round((c.stale90Count / c.jobsCount) * 100) : 0;
-    parts.push(`<b>${c.stale90Count}</b> roles open 90d+ (${pct}%)`);
+  if (c.stale90_364Count > 0) {
+    const pct = c.jobsCount > 0 ? Math.round((c.stale90_364Count / c.jobsCount) * 100) : 0;
+    parts.push(`<b>${c.stale90_364Count}</b> stale 90–364d (${pct}%)`);
   } else {
-    parts.push(`<b>0</b> zombie roles`);
+    parts.push(`<b>0</b> stale roles`);
+  }
+  if (c.evergreen365Count > 0) {
+    parts.push(`<b>${c.evergreen365Count}</b> evergreen 1yr+`);
   }
   if (c.usCompDisclosedPct !== null) {
-    parts.push(`US pay shown on <b>${c.usCompDisclosedPct}%</b>`);
+    parts.push(`US pay <b>${c.usCompDisclosedPct}%</b>`);
   }
   if (c.maxBandSpreadPct !== null && c.maxBandSpreadPct >= 50) {
-    parts.push(`bands up to <b>${c.maxBandSpreadPct}%</b> wide`);
+    parts.push(`bands up to <b>${c.maxBandSpreadPct}%</b>`);
   }
   return parts.join(" · ");
 }
 
 function renderCompanyRow(c: CompanyAudit, rank: number): string {
   assertValidReceipt(c.receipt, c.slug);
-  const badge =
-    c.stale180Count > 0
-      ? `<span class="w trap">${c.stale180Count} open 180d+</span>`
-      : c.stale90Count > 0
-        ? `<span class="w warn">${c.stale90Count} open 90d+</span>`
-        : `<span class="w ok">Fresh</span>`;
+  const badge = c.isCleanBoard
+    ? `<span class="w ok">Clean board</span>`
+    : c.stale90_364Count >= 25
+      ? `<span class="w trap">${c.stale90_364Count} stale</span>`
+      : c.stale90_364Count > 0
+        ? `<span class="w warn">${c.stale90_364Count} stale</span>`
+        : c.evergreen365Count > 0
+          ? `<span class="w info">${c.evergreen365Count} evergreen</span>`
+          : `<span class="w ok">Fresh</span>`;
 
   const lines: string[] = [];
   lines.push(
-    `<p class="how"><b>${c.jobsCount}</b> live roles on <code>${esc(c.provider)}</code> (${c.usJobsCount} US).` +
-      (c.oldestJobDays !== null && c.oldestJobTitle
-        ? ` Oldest open role: <a href="${esc(c.oldestJobUrl ?? c.boardUrl)}" rel="noopener" target="_blank">${esc(c.oldestJobTitle)}</a> (<b>${c.oldestJobDays} days</b>).`
-        : "") +
-      `</p>`
+    `<p class="how"><b>${c.jobsCount}</b> live roles on <code>${esc(c.provider)}</code> (${c.usJobsCount} US). ` +
+      `<b>${c.stale90_364Count}</b> stale (90–364d) · <b>${c.evergreen365Count}</b> evergreen pipelines (365d+).</p>`
   );
+  if (c.oldestStaleDays !== null && c.oldestStaleTitle) {
+    lines.push(
+      `<p class="how">Oldest stale req: <a href="${esc(c.oldestStaleUrl ?? c.boardUrl)}" rel="noopener" target="_blank">${esc(c.oldestStaleTitle)}</a> (<b>${c.oldestStaleDays} days</b>).</p>`
+    );
+  } else if (c.oldestJobDays !== null && c.oldestJobTitle) {
+    lines.push(
+      `<p class="how">Oldest open req: <a href="${esc(c.oldestJobUrl ?? c.boardUrl)}" rel="noopener" target="_blank">${esc(c.oldestJobTitle)}</a> (<b>${c.oldestJobDays} days</b>).</p>`
+    );
+  }
   if (c.repostedCount > 0) {
     lines.push(
-      `<p class="how"><b>${c.repostedCount}</b> roles were updated 60+ days after first publish (refreshed reqs).</p>`
+      `<p class="how"><b>${c.repostedCount}</b> roles were refreshed 60+ days after first publish.</p>`
     );
   }
   if (c.widestBandExample) {
@@ -59,7 +71,7 @@ function renderCompanyRow(c: CompanyAudit, rank: number): string {
 
   return `    <li data-id="${esc(c.slug)}" data-rank="${rank}" data-k="${esc(c.name.toLowerCase())} ${esc(c.slug)} ${esc(c.provider)}" data-how="${esc(c.tags.join(" "))}">
       <details><summary><span class="s">${esc(c.name)}</span>${badge}<i class="chev" aria-hidden="true"></i><span class="d">${summarizeCompany(c)}</span></summary>
-      <div class="more">${lines.join("")}<div class="acts"><a class="go" href="${esc(c.boardUrl)}" rel="noopener" target="_blank">Careers page</a><a class="rcpt" href="${esc(c.receipt.relPath)}" rel="noopener" target="_blank">Raw JSON receipt (${hashShort})</a></div><p class="meta"><span>Source: ${esc(c.provider)} API</span><span>Checked ${checked}</span></p></div></details>
+      <div class="more">${lines.join("")}<div class="acts"><a class="go" href="${esc(c.boardUrl)}" rel="noopener" target="_blank">Careers page</a><a class="rcpt" href="${esc(c.receipt.relPath)}" rel="noopener" target="_blank">JSON receipt (${hashShort})</a></div><p class="meta"><span>Source: ${esc(c.provider)} API</span><span>Checked ${checked}</span></p></div></details>
     </li>`;
 }
 
@@ -67,9 +79,20 @@ function renderTrapRow(t: VerifiedFinding, rank: number): string {
   assertValidReceipt(t.receipt, t.id);
   const hashShort = esc(t.receipt.sha256.slice(0, 12));
   const checked = esc(t.receipt.fetchedAt.replace("T", " ").slice(0, 16) + " UTC");
+  const badgeClass = t.kind === "evergreen-pipeline" ? "info" : "trap";
+  const badgeLabel =
+    t.kind === "evergreen-pipeline"
+      ? "Evergreen"
+      : t.kind === "reposted-req"
+        ? "Refreshed"
+        : t.kind === "wide-comp-band"
+          ? "Wide band"
+          : t.kind === "missing-us-comp"
+            ? "No US pay"
+            : "Stale";
   return `    <li data-id="${esc(t.id)}" data-rank="${rank}" data-k="${esc(t.company.toLowerCase())} ${esc(t.slug)} ${esc(t.kind)}" data-how="trap" data-trap="">
-      <details><summary><span class="s">${esc(t.company)}</span><span class="w trap">Flag</span><i class="chev" aria-hidden="true"></i><span class="d">${esc(t.headline)}</span></summary>
-      <div class="more"><p class="how">${esc(t.detail)}</p><div class="acts"><a class="go" href="${esc(t.jobUrl)}" rel="noopener" target="_blank">View posting</a><a class="rcpt" href="${esc(t.receipt.relPath)}" rel="noopener" target="_blank">Raw JSON (${hashShort})</a></div><p class="meta"><span>Flag: ${esc(t.kind)}</span><span>Checked ${checked}</span></p></div></details>
+      <details><summary><span class="s">${esc(t.company)}</span><span class="w ${badgeClass}">${badgeLabel}</span><i class="chev" aria-hidden="true"></i><span class="d">${esc(t.headline)}</span></summary>
+      <div class="more"><p class="how">${esc(t.detail)}</p><div class="acts"><a class="go" href="${esc(t.jobUrl)}" rel="noopener" target="_blank">View posting</a><a class="rcpt" href="${esc(t.receipt.relPath)}" rel="noopener" target="_blank">JSON receipt (${hashShort})</a></div><p class="meta"><span>Flag: ${esc(t.kind)}</span><span>Checked ${checked}</span></p></div></details>
     </li>`;
 }
 
@@ -117,7 +140,7 @@ const CLIENT_ES5 = `(function () {
       res.hidden = !hits.length;
       more.hidden = sep.hidden = !others.length;
       empty.hidden = !!hits.length;
-      if (!hits.length) empty.textContent = 'Nothing on this list for "' + q.value.trim() + '".';
+      if (!hits.length) empty.textContent = 'Nothing on this list for "' + q.value.trim() + '". Paste its job URL above to check live.';
       var one = hits.length === 1 ? hits[0].querySelector('details') : null;
       rows.forEach(function (li) { var d = li.querySelector('details'); if (d !== one && fromSearch) d.open = false; });
       if (one) one.open = true;
@@ -171,6 +194,42 @@ const CLIENT_ES5 = `(function () {
     if (el) el.addEventListener('toggle', onToggle, true);
   });
 
+  // Instant URL grader (/api/check)
+  var form = document.getElementById('gradeForm');
+  var urlIn = document.getElementById('jobUrl');
+  var out = document.getElementById('gradeOut');
+  if (form && urlIn && out) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var val = (urlIn.value || '').trim();
+      if (!val) return;
+      out.hidden = false;
+      out.className = 'grade';
+      out.textContent = 'Checking live ATS JSON...';
+      fetch('/api/check?url=' + encodeURIComponent(val))
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.ok) {
+            out.className = 'grade err';
+            out.textContent = d.error || 'Could not inspect that URL.';
+            return;
+          }
+          var cls = d.verdict === 'Fresh' ? 'ok' : (d.verdict === 'Evergreen Pipeline' ? 'info' : 'trap');
+          var lines = [];
+          lines.push('<div class="gh"><strong>' + d.title + '</strong><span class="w ' + cls + '">' + d.verdict + '</span></div>');
+          lines.push('<p class="how">' + d.summary + '</p>');
+          if (d.salaryText) lines.push('<p class="how">Pay range: <b>' + d.salaryText + '</b></p>');
+          lines.push('<p class="meta"><span>Board: ' + d.companyStats + '</span><a href="' + d.sourceUrl + '" target="_blank" rel="noopener">Live ATS JSON</a></p>');
+          out.className = 'grade';
+          out.innerHTML = lines.join('');
+        })
+        .catch(function () {
+          out.className = 'grade err';
+          out.textContent = 'Live check unavailable offline. Works on the deployed URL.';
+        });
+    });
+  }
+
   apply(false);
 })();`;
 
@@ -183,7 +242,7 @@ export function bakeHtml(dataset: BakedDataset): string {
   }
 
   const sortedCompanies = [...dataset.companies].sort(
-    (a, b) => b.stale90Count - a.stale90Count || b.jobsCount - a.jobsCount
+    (a, b) => b.stale90_364Count - a.stale90_364Count || b.jobsCount - a.jobsCount
   );
 
   const companyRows = sortedCompanies.map((c, idx) => renderCompanyRow(c, idx + 1)).join("\n");
@@ -196,16 +255,23 @@ export function bakeHtml(dataset: BakedDataset): string {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Job Board Audit — Public ATS Receipts</title>
-<meta name="description" content="Zombie roles, reposted reqs, and salary-band transparency audited directly from public Greenhouse, Ashby, and Lever JSON boards.">
+<meta name="description" content="${dataset.totalJobs.toLocaleString("en-US")} live roles across ${dataset.companies.length} tech companies audited directly from public Greenhouse, Ashby, and Lever JSON.">
 <meta name="color-scheme" content="light dark">
 <style>
-:root{--canvas:#f4f2ed;--surface:#fff;--ink:#171614;--muted:#625e57;--trapbg:#f8e7e2;--trapink:#9b2c1a;--warnbg:#f7efd8;--warnink:#7c5600;--okbg:#e3f1e8;--okink:#1c5f36;--line:#e8e4dc;--chip:#e9e6df;--accent:#2f4cf5}
-@media(prefers-color-scheme:dark){:root{--canvas:#121211;--surface:#1c1b19;--ink:#f0ede6;--muted:#a39d93;--trapbg:#3a1d17;--trapink:#f49c8a;--warnbg:#332910;--warnink:#f0cc75;--okbg:#162e20;--okink:#7fd4a0;--line:#2b2926;--chip:#262421;--accent:#6c86ff}}
+:root{--canvas:#f4f2ed;--surface:#fff;--ink:#171614;--muted:#625e57;--trapbg:#f8e7e2;--trapink:#9b2c1a;--warnbg:#f7efd8;--warnink:#7c5600;--infobg:#e5ecf8;--infoink:#1d428a;--okbg:#e3f1e8;--okink:#1c5f36;--line:#e8e4dc;--chip:#e9e6df;--accent:#2f4cf5}
+@media(prefers-color-scheme:dark){:root{--canvas:#121211;--surface:#1c1b19;--ink:#f0ede6;--muted:#a39d93;--trapbg:#3a1d17;--trapink:#f49c8a;--warnbg:#332910;--warnink:#f0cc75;--infobg:#18263f;--infoink:#93b8ff;--okbg:#162e20;--okink:#7fd4a0;--line:#2b2926;--chip:#262421;--accent:#6c86ff}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--canvas);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:660px;margin:0 auto;padding:24px 16px 56px}
 h1{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
-.sub{margin:0 0 18px;color:var(--muted);font-size:14px}
+.sub{margin:0 0 16px;color:var(--muted);font-size:14px}
+.grader{display:flex;gap:8px;margin:0 0 10px}
+.grader input{flex:1;min-width:0;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;outline:none}
+.grader input:focus{border-color:var(--accent)}
+.grader button{border:0;border-radius:12px;padding:0 15px;background:var(--ink);color:var(--surface);font:600 14px/1 inherit;cursor:pointer;white-space:nowrap}
+.grade{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px}
+.grade.err{border-color:var(--trapink);color:var(--trapink)}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
 .search{position:relative;margin:0 0 12px}
 .search input{width:100%;padding:12px 38px 12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;outline:none}
 .search input:focus{border-color:var(--accent)}
@@ -225,40 +291,50 @@ details>summary::-webkit-details-marker{display:none}
 .w{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .w.trap{background:var(--trapbg);color:var(--trapink)}
 .w.warn{background:var(--warnbg);color:var(--warnink)}
+.w.info{background:var(--infobg);color:var(--infoink)}
 .w.ok{background:var(--okbg);color:var(--okink)}
 .chev{width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
 details[open]>summary .chev{transform:rotate(-135deg)}
 .more{padding:0 14px 14px;font-size:14px}
-.how{margin:0 0 10px;color:var(--ink)}
+.how{margin:0 0 8px;color:var(--ink)}
 .how a{color:var(--accent)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 8px}
 .go,.rcpt{display:inline-block;padding:8px 12px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:600}
 .go{background:var(--ink);color:var(--surface)}
 .rcpt{background:var(--chip);color:var(--ink)}
 .meta{margin:0;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
+.meta a{color:var(--accent)}
 .tbox>summary{padding:12px 2px;font-weight:600;cursor:pointer;color:var(--trapink)}
 .sep{margin:18px 0 8px;font-size:13px;color:var(--muted)}
 .empty{padding:24px;text-align:center;color:var(--muted)}
 .foot{margin:28px 0 0;font-size:12px;color:var(--muted);text-align:center}
+.foot a{color:var(--ink);font-weight:600;text-decoration:none}
 </style>
 </head>
 <body>
 <main>
   <h1>Job board audit</h1>
-  <p class="sub">${dataset.totalJobs.toLocaleString("en-US")} live roles across ${dataset.companies.length} public ATS boards, checked ${checkedDate}. Every claim links to its raw SHA-256 JSON receipt.</p>
+  <p class="sub">${dataset.totalJobs.toLocaleString("en-US")} live roles across ${dataset.companies.length} public ATS boards, checked ${checkedDate}. Separates <b>Stale (90–364d)</b> from <b>Evergreen Pipelines (1yr+)</b>. Every row links to its SHA-256 JSON receipt.</p>
+  <form id="gradeForm" class="grader" autocomplete="off">
+    <input id="jobUrl" type="url" placeholder="Paste any Greenhouse, Ashby, or Lever job URL to grade live...">
+    <button type="submit">Grade URL</button>
+  </form>
+  <div id="gradeOut" class="grade" hidden></div>
   <div class="search">
-    <input id="q" type="search" placeholder="Search a company (e.g. stripe, openai, linear)" autocomplete="off">
+    <input id="q" type="search" placeholder="Search ${dataset.companies.length} companies (e.g. openai, stripe, databricks, linear)" autocomplete="off">
     <button id="clear" class="clear" type="button" aria-label="Clear search" hidden>&times;</button>
   </div>
   <div class="chips" id="chips" hidden>
-    <button type="button" data-how="zombie" aria-pressed="false">Zombie &gt;90d</button>
-    <button type="button" data-how="reposted" aria-pressed="false">Reposted reqs</button>
+    <button type="button" data-how="stale" aria-pressed="false">Stale 90–364d</button>
+    <button type="button" data-how="evergreen" aria-pressed="false">Evergreen 1yr+</button>
+    <button type="button" data-how="reposted" aria-pressed="false">Refreshed reqs</button>
     <button type="button" data-how="wide-band" aria-pressed="false">Wide bands &ge;50%</button>
     <button type="button" data-how="no-comp" aria-pressed="false">Missing US pay</button>
+    <button type="button" data-how="clean" aria-pressed="false">Clean boards</button>
   </div>
   <div class="groups" id="groups">
     <section class="grp" data-key="companies">
-      <h2>Most zombie roles first</h2>
+      <h2>Most stale roles first</h2>
       <ul class="list">
 ${companyRows}
       </ul>
@@ -274,7 +350,7 @@ ${trapRows}
   <p class="sep" id="sep" hidden>Other audited companies</p>
   <ul class="list" id="more" hidden></ul>
   <p class="empty" id="empty" hidden></p>
-  <p class="foot">Baked Data static audit &middot; Public Greenhouse, Ashby, and Lever JSON only &middot; Zero tracking, zero login</p>
+  <p class="foot">Built by <a href="https://szoloth.com" target="_blank" rel="noopener">Sam Zoloth</a> &middot; Public Greenhouse, Ashby, and Lever JSON only &middot; Zero tracking, zero login</p>
 </main>
 <script>${CLIENT_ES5}</script>
 </body>

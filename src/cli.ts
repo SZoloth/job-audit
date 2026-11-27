@@ -5,14 +5,34 @@ import { fileURLToPath } from "node:url";
 import { getAdapter } from "./adapters/index.js";
 import { bakeHtml } from "./baker/bake.js";
 import { DEFAULT_TARGETS } from "./domain/targets.js";
-import type { BakedDataset, CompanyAudit } from "./domain/types.js";
+import type { BakedDataset, CompanyAudit, CompanyTarget } from "./domain/types.js";
 import { fetchJsonPolite, HostCircuitBreaker } from "./infra/http.js";
-import { saveReceipt } from "./infra/receipts.js";
+import { saveSlimReceipt } from "./infra/receipts.js";
 import { auditCompany, selectTopTraps } from "./verifier/audit.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATASET_PATH = join(ROOT, "data", "dataset.json");
 const DIST_DIR = join(ROOT, "dist");
+
+async function runPool<T, R>(
+  items: readonly T[],
+  concurrency: number,
+  worker: (item: T) => Promise<R>
+): Promise<R[]> {
+  const results: R[] = [];
+  let idx = 0;
+  async function next(): Promise<void> {
+    while (idx < items.length) {
+      const i = idx++;
+      const item = items[i];
+      if (item !== undefined) {
+        results[i] = await worker(item);
+      }
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => next()));
+  return results;
+}
 
 async function runCrawl(args: string[]): Promise<void> {
   const companyFilter = args.includes("--company") ? args[args.indexOf("--company") + 1] : null;
@@ -20,47 +40,73 @@ async function runCrawl(args: string[]): Promise<void> {
     ? DEFAULT_TARGETS.filter((t) => t.slug === companyFilter.toLowerCase())
     : DEFAULT_TARGETS;
 
-  const breaker = new HostCircuitBreaker(2);
+  const breaker = new HostCircuitBreaker(3);
   const nowMs = Date.now();
   const companies: CompanyAudit[] = [];
-  const skippedTargets: { slug: string; provider: (typeof targets)[number]["provider"]; reason: string }[] = [];
+  const skippedTargets: { slug: string; provider: CompanyTarget["provider"]; reason: string }[] = [];
 
-  for (const target of targets) {
+  await runPool(targets, 6, async (target) => {
     const adapter = getAdapter(target.provider);
     const url = adapter.buildUrl(target.slug);
-    const res = await fetchJsonPolite(url, breaker);
+    const res = await fetchJsonPolite(url, breaker, 18_000);
     if (!res.ok) {
       skippedTargets.push({ slug: target.slug, provider: target.provider, reason: res.reason });
       console.error(`SKIP ${target.provider}/${target.slug}: ${res.reason}`);
-      continue;
+      return;
     }
-    const receipt = saveReceipt({
+    const jobs = adapter.normalize(res.parsed, target, nowMs);
+    const receipt = saveSlimReceipt({
       rootDir: ROOT,
       provider: target.provider,
       slug: target.slug,
       sourceUrl: url,
       fetchedAt: res.fetchedAt,
       rawText: res.rawText,
+      jobs,
     });
-    const jobs = adapter.normalize(res.parsed, target, nowMs);
     const audit = auditCompany(target, jobs, receipt);
     companies.push(audit);
     console.log(
-      `OK   ${target.provider.padEnd(10)} ${target.slug.padEnd(12)} | ${String(audit.jobsCount).padStart(4)} jobs | 90d+: ${String(audit.stale90Count).padStart(3)} | US comp: ${audit.usCompDisclosedPct ?? "n/a"}% | max spread: ${audit.maxBandSpreadPct ?? "n/a"}%`
+      `OK   ${target.provider.padEnd(10)} ${target.slug.padEnd(18)} | ${String(audit.jobsCount).padStart(4)} jobs | stale: ${String(audit.stale90_364Count).padStart(3)} | evg: ${String(audit.evergreen365Count).padStart(3)} | US comp: ${audit.usCompDisclosedPct ?? "n/a"}%`
     );
-  }
+  });
 
+  companies.sort((a, b) => b.stale90_364Count - a.stale90_364Count || b.jobsCount - a.jobsCount);
+
+  const generatedAt = new Date(nowMs).toISOString();
   const dataset: BakedDataset = {
-    generatedAt: new Date(nowMs).toISOString(),
+    generatedAt,
     companies,
-    traps: selectTopTraps(companies, 16),
+    traps: selectTopTraps(companies, 18),
     totalJobs: companies.reduce((acc, c) => acc + c.jobsCount, 0),
     skippedTargets,
   };
 
-  mkdirSync(join(ROOT, "data"), { recursive: true });
+  mkdirSync(join(ROOT, "data", "history"), { recursive: true });
   writeFileSync(DATASET_PATH, JSON.stringify(dataset, null, 2));
-  console.log(`\nSaved dataset: ${companies.length} companies, ${dataset.totalJobs} jobs -> ${DATASET_PATH}`);
+
+  // Append compact daily CDC snapshot for longitudinal tracking
+  const day = generatedAt.slice(0, 10);
+  const cdcSnapshot = {
+    date: day,
+    generatedAt,
+    totalJobs: dataset.totalJobs,
+    companies: companies.map((c) => ({
+      slug: c.slug,
+      provider: c.provider,
+      jobs: c.jobsCount,
+      stale: c.stale90_364Count,
+      evergreen: c.evergreen365Count,
+      reposted: c.repostedCount,
+      usCompPct: c.usCompDisclosedPct,
+      sha256: c.receipt.sha256,
+    })),
+  };
+  writeFileSync(join(ROOT, "data", "history", `${day}.json`), JSON.stringify(cdcSnapshot, null, 2));
+
+  console.log(
+    `\nSaved dataset: ${companies.length} companies, ${dataset.totalJobs} jobs -> ${DATASET_PATH}`
+  );
 }
 
 function runBake(): void {
@@ -81,7 +127,7 @@ function runBake(): void {
     copyFileSync(src, dst);
   }
   console.log(
-    `Baked ${join(DIST_DIR, "index.html")} (${(Buffer.byteLength(html, "utf8") / 1024).toFixed(1)} KB) + ${dataset.companies.length} raw receipts`
+    `Baked ${join(DIST_DIR, "index.html")} (${(Buffer.byteLength(html, "utf8") / 1024).toFixed(1)} KB) + ${dataset.companies.length} slim receipts`
   );
 }
 
@@ -100,8 +146,12 @@ function runInspect(args: string[]): void {
     return;
   }
   console.log(`${match.name} (${match.provider}) — ${match.jobsCount} jobs (${match.usJobsCount} US)`);
-  console.log(`  Zombie >=90d: ${match.stale90Count} | >=180d: ${match.stale180Count} | Reposted: ${match.repostedCount}`);
-  console.log(`  US comp disclosed: ${match.usCompDisclosedPct ?? "n/a"}% | Median spread: ${match.medianBandSpreadPct ?? "n/a"}% | Max spread: ${match.maxBandSpreadPct ?? "n/a"}%`);
+  console.log(
+    `  Stale 90–364d: ${match.stale90_364Count} | Evergreen 365d+: ${match.evergreen365Count} | Refreshed: ${match.repostedCount} | Clean: ${match.isCleanBoard}`
+  );
+  console.log(
+    `  US comp disclosed: ${match.usCompDisclosedPct ?? "n/a"}% | Median spread: ${match.medianBandSpreadPct ?? "n/a"}% | Max spread: ${match.maxBandSpreadPct ?? "n/a"}%`
+  );
   console.log(`  Receipt: ${match.receipt.relPath} (sha256: ${match.receipt.sha256.slice(0, 12)})`);
 }
 
@@ -120,7 +170,9 @@ function runVerify(): void {
     const rPath = join(DIST_DIR, c.receipt.relPath);
     if (!existsSync(rPath)) throw new Error(`Missing baked receipt: ${rPath}`);
   }
-  console.log(`VERIFY PASS: ${(bytes / 1024).toFixed(1)} KB ES5 HTML, ${dataset.companies.length} companies, ${dataset.traps.length} traps, all receipts verified on disk.`);
+  console.log(
+    `VERIFY PASS: ${(bytes / 1024).toFixed(1)} KB ES5 HTML, ${dataset.companies.length} companies, ${dataset.traps.length} traps, all receipts verified on disk.`
+  );
 }
 
 const [cmd, ...rest] = process.argv.slice(2);

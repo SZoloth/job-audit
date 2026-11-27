@@ -34,12 +34,16 @@ export function auditCompany(
   assertValidReceipt(receipt, `${target.provider}:${target.slug}`);
 
   const usJobs = jobs.filter((j) => j.isUs);
-  const stale90 = jobs.filter((j) => j.ageDays !== null && j.ageDays >= 90);
-  const stale180 = jobs.filter((j) => j.ageDays !== null && j.ageDays >= 180);
+  const stale90_364 = jobs.filter((j) => j.ageDays !== null && j.ageDays >= 90 && j.ageDays < 365);
+  const evergreen365 = jobs.filter((j) => j.ageDays !== null && j.ageDays >= 365);
   const reposted = jobs.filter((j) => j.repostDeltaDays !== null && j.repostDeltaDays >= 60);
   const unlisted = jobs.filter((j) => !j.isListed);
 
   const oldest = jobs
+    .filter((j): j is NormalizedJob & { ageDays: number } => j.ageDays !== null)
+    .sort((a, b) => b.ageDays - a.ageDays)[0];
+
+  const oldestStale = stale90_364
     .filter((j): j is NormalizedJob & { ageDays: number } => j.ageDays !== null)
     .sort((a, b) => b.ageDays - a.ageDays)[0];
 
@@ -61,18 +65,39 @@ export function auditCompany(
     ? `${widestJob.title} (${fmtUsd(widestJob.salary.min)}–${fmtUsd(widestJob.salary.max)}, ${widestJob.salary.spreadPct}% spread)`
     : null;
 
+  const stalePct = jobs.length > 0 ? (stale90_364.length / jobs.length) * 100 : 0;
+  const isCleanBoard =
+    jobs.length >= 5 &&
+    stalePct < 15 &&
+    evergreen365.length <= 1 &&
+    (usCompDisclosedPct === null || usCompDisclosedPct >= 85);
+
   const findings: VerifiedFinding[] = [];
 
-  if (oldest && oldest.ageDays >= 90) {
+  if (oldestStale) {
     findings.push({
-      id: `${target.slug}-zombie`,
-      kind: "zombie-role",
+      id: `${target.slug}-stale`,
+      kind: "stale-role",
       company: target.name,
       slug: target.slug,
-      headline: `${oldest.title} open ${oldest.ageDays} days`,
-      detail: `${stale90.length} of ${jobs.length} roles on ${target.name}'s ${target.provider} board have been open 90+ days (${stale180.length} open 180+ days). Oldest live req: "${oldest.title}" published ${oldest.firstPublishedAt?.slice(0, 10) ?? "unknown"}.`,
+      headline: `${stale90_364.length} stale roles (90–364d); oldest ${oldestStale.ageDays}d`,
+      detail: `${stale90_364.length} of ${jobs.length} roles on ${target.name}'s ${target.provider} board sit in the 90–364 day stale zone (excluding ${evergreen365.length} 1yr+ evergreen pipelines). Example: "${oldestStale.title}" published ${oldestStale.firstPublishedAt?.slice(0, 10) ?? "?"}.`,
+      jobUrl: oldestStale.url,
+      severity: stale90_364.length * 3 + oldestStale.ageDays,
+      receipt,
+    });
+  }
+
+  if (evergreen365.length > 0 && oldest && oldest.ageDays >= 365) {
+    findings.push({
+      id: `${target.slug}-evergreen`,
+      kind: "evergreen-pipeline",
+      company: target.name,
+      slug: target.slug,
+      headline: `${evergreen365.length} evergreen pipelines open 1yr+ (oldest ${oldest.ageDays}d)`,
+      detail: `Likely continuous-hiring pipelines rather than urgent backfill: "${oldest.title}" has stayed live since ${oldest.firstPublishedAt?.slice(0, 10) ?? "?"}.`,
       jobUrl: oldest.url,
-      severity: oldest.ageDays,
+      severity: Math.min(600, oldest.ageDays / 2 + evergreen365.length * 4),
       receipt,
     });
   }
@@ -89,12 +114,12 @@ export function auditCompany(
       headline: `${reposted.length} roles refreshed 60+ days after first publish`,
       detail: `Example: "${topRepost.title}" first published ${topRepost.firstPublishedAt?.slice(0, 10) ?? "?"}, updated ${topRepost.updatedAt?.slice(0, 10) ?? "?"} (${topRepost.repostDeltaDays}-day refresh delta).`,
       jobUrl: topRepost.url,
-      severity: topRepost.repostDeltaDays + reposted.length * 2,
+      severity: reposted.length * 4 + topRepost.repostDeltaDays,
       receipt,
     });
   }
 
-  if (widestJob && widestJob.salary.spreadPct >= 50) {
+  if (widestJob && widestJob.salary.spreadPct >= 60) {
     findings.push({
       id: `${target.slug}-wide-band`,
       kind: "wide-comp-band",
@@ -103,31 +128,33 @@ export function auditCompany(
       headline: `${widestJob.salary.spreadPct}% salary spread on ${widestJob.title}`,
       detail: `Posted range is ${fmtUsd(widestJob.salary.min)}–${fmtUsd(widestJob.salary.max)} (${widestJob.salary.source}). Wide bands obscure actual leveling and budget.`,
       jobUrl: widestJob.url,
-      severity: widestJob.salary.spreadPct * 2,
+      severity: widestJob.salary.spreadPct * 3,
       receipt,
     });
   }
 
-  if (usJobs.length >= 2 && usCompDisclosedPct !== null && usCompDisclosedPct < 80) {
+  if (usJobs.length >= 5 && usCompDisclosedPct !== null && usCompDisclosedPct < 70) {
     const missing = usJobs.length - usWithComp.length;
     findings.push({
       id: `${target.slug}-missing-comp`,
       kind: "missing-us-comp",
       company: target.name,
       slug: target.slug,
-      headline: `${missing} of ${usJobs.length} US roles omit salary range`,
-      detail: `Only ${usCompDisclosedPct}% of US roles on ${target.name}'s ${target.provider} JSON feed disclose a USD salary band.`,
+      headline: `${missing} of ${usJobs.length} US roles omit salary in ATS JSON`,
+      detail: `Only ${usCompDisclosedPct}% of US roles on ${target.name}'s ${target.provider} JSON feed include a USD salary range.`,
       jobUrl: target.boardUrl,
-      severity: (100 - usCompDisclosedPct) * 2,
+      severity: (100 - usCompDisclosedPct) * 3 + Math.min(200, missing),
       receipt,
     });
   }
 
   const tags: string[] = [];
-  if (stale90.length > 0) tags.push("zombie");
+  if (stale90_364.length > 0) tags.push("stale");
+  if (evergreen365.length > 0) tags.push("evergreen");
   if (reposted.length > 0) tags.push("reposted");
   if (maxBandSpreadPct !== null && maxBandSpreadPct >= 50) tags.push("wide-band");
   if (usCompDisclosedPct !== null && usCompDisclosedPct < 80) tags.push("no-comp");
+  if (isCleanBoard) tags.push("clean");
 
   return {
     name: target.name,
@@ -136,8 +163,11 @@ export function auditCompany(
     boardUrl: target.boardUrl,
     jobsCount: jobs.length,
     usJobsCount: usJobs.length,
-    stale90Count: stale90.length,
-    stale180Count: stale180.length,
+    stale90_364Count: stale90_364.length,
+    evergreen365Count: evergreen365.length,
+    oldestStaleTitle: oldestStale?.title ?? null,
+    oldestStaleDays: oldestStale?.ageDays ?? null,
+    oldestStaleUrl: oldestStale?.url ?? null,
     oldestJobTitle: oldest?.title ?? null,
     oldestJobDays: oldest?.ageDays ?? null,
     oldestJobUrl: oldest?.url ?? null,
@@ -148,13 +178,14 @@ export function auditCompany(
     maxBandSpreadPct,
     widestBandExample,
     unlistedCount: unlisted.length,
+    isCleanBoard,
     tags,
     findings,
     receipt,
   };
 }
 
-export function selectTopTraps(companies: readonly CompanyAudit[], limit = 14): readonly VerifiedFinding[] {
+export function selectTopTraps(companies: readonly CompanyAudit[], limit = 18): readonly VerifiedFinding[] {
   const all = companies.flatMap((c) => c.findings);
   return [...all].sort((a, b) => b.severity - a.severity).slice(0, limit);
 }

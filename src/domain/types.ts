@@ -46,11 +46,11 @@ export interface NormalizedJob {
 }
 
 export type AuditFlagKind =
-  | "zombie-role"
+  | "stale-role"
+  | "evergreen-pipeline"
   | "reposted-req"
   | "missing-us-comp"
-  | "wide-comp-band"
-  | "unlisted-role";
+  | "wide-comp-band";
 
 export interface VerifiedFinding {
   readonly id: string;
@@ -71,8 +71,13 @@ export interface CompanyAudit {
   readonly boardUrl: string;
   readonly jobsCount: number;
   readonly usJobsCount: number;
-  readonly stale90Count: number;
-  readonly stale180Count: number;
+  /** Roles open 90 to 364 days (true stale/zombie risk zone). */
+  readonly stale90_364Count: number;
+  /** Roles open 365+ days (likely evergreen continuous-hiring pipelines). */
+  readonly evergreen365Count: number;
+  readonly oldestStaleTitle: string | null;
+  readonly oldestStaleDays: number | null;
+  readonly oldestStaleUrl: string | null;
   readonly oldestJobTitle: string | null;
   readonly oldestJobDays: number | null;
   readonly oldestJobUrl: string | null;
@@ -83,6 +88,7 @@ export interface CompanyAudit {
   readonly maxBandSpreadPct: number | null;
   readonly widestBandExample: string | null;
   readonly unlistedCount: number;
+  readonly isCleanBoard: boolean;
   readonly tags: readonly string[];
   readonly findings: readonly VerifiedFinding[];
   readonly receipt: ReceiptRef;

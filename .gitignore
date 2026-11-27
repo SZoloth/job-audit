@@ -3,3 +3,4 @@ dist/
 data/receipts/
 .DS_Store
 *.log
+.vercel/

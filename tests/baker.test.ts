@@ -20,8 +20,11 @@ function makeCompany(receipt: ReceiptRef): CompanyAudit {
     boardUrl: "https://linear.app/careers",
     jobsCount: 30,
     usJobsCount: 15,
-    stale90Count: 8,
-    stale180Count: 4,
+    stale90_364Count: 8,
+    evergreen365Count: 4,
+    oldestStaleTitle: "Product Designer",
+    oldestStaleDays: 210,
+    oldestStaleUrl: "https://jobs.ashbyhq.com/linear/2",
     oldestJobTitle: "Senior Fullstack Engineer",
     oldestJobDays: 420,
     oldestJobUrl: "https://jobs.ashbyhq.com/linear/1",
@@ -32,17 +35,18 @@ function makeCompany(receipt: ReceiptRef): CompanyAudit {
     maxBandSpreadPct: 35,
     widestBandExample: null,
     unlistedCount: 0,
-    tags: ["zombie"],
+    isCleanBoard: false,
+    tags: ["stale", "evergreen"],
     findings: [
       {
-        id: "linear-zombie-1",
-        kind: "zombie-role",
+        id: "linear-stale-1",
+        kind: "stale-role",
         company: "Linear",
         slug: "linear",
-        headline: "Senior Fullstack Engineer open 420 days",
-        detail: "Published 420 days ago on Ashby.",
-        jobUrl: "https://jobs.ashbyhq.com/linear/1",
-        severity: 420,
+        headline: "8 stale roles (90–364d); oldest 210d",
+        detail: "Published 210 days ago on Ashby.",
+        jobUrl: "https://jobs.ashbyhq.com/linear/2",
+        severity: 234,
         receipt,
       },
     ],
@@ -63,7 +67,7 @@ describe("bakeHtml invariants", () => {
     expect(() => bakeHtml(ds)).toThrow(/receipt/i);
   });
 
-  it("emits a single-file progressively enhanced ES5 HTML page under 250KB", () => {
+  it("emits a single-file progressively enhanced ES5 HTML page under 250KB with URL grader", () => {
     const company = makeCompany(VALID_RECEIPT);
     const ds: BakedDataset = {
       generatedAt: "2026-11-27T03:30:00Z",
@@ -75,6 +79,7 @@ describe("bakeHtml invariants", () => {
     const html = bakeHtml(ds);
     expect(Buffer.byteLength(html, "utf8")).toBeLessThan(250_000);
     expect(html).toContain("<details>");
+    expect(html).toContain("gradeForm");
     expect(html).toContain("receipts/ashby-linear.json");
     expect(html).not.toContain('type="module"');
     const scriptMatch = html.match(/<script>([\s\S]*?)<\/script>/);

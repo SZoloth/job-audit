@@ -1,0 +1,35 @@
+name: Daily ATS Audit & CDC Snapshot
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm crawl
+      - run: pnpm bake
+      - run: pnpm verify
+      - name: Commit daily CDC snapshot
+        run: |
+          git config user.name "job-audit-bot"
+          git config user.email "bot@szoloth.com"
+          git add data/history/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: daily CDC snapshot $(date -u +%Y-%m-%d)"
+            git push
+          fi

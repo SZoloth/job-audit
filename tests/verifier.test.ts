@@ -20,7 +20,7 @@ const TARGET: CompanyTarget = {
 };
 
 describe("auditCompany verifier", () => {
-  it("flags zombie roles, reposted reqs, wide bands, and missing US comp with receipts", () => {
+  it("separates stale (90-364d) from evergreen (365d+) and flags reposted/wide-band with receipts", () => {
     const jobs: NormalizedJob[] = [
       {
         id: "1",
@@ -44,7 +44,7 @@ describe("auditCompany verifier", () => {
       {
         id: "2",
         requisitionId: "REQ-2",
-        title: "Senior Engineer",
+        title: "Evergreen SWE",
         company: "Acme",
         provider: "greenhouse",
         slug: "acme",
@@ -52,9 +52,9 @@ describe("auditCompany verifier", () => {
         location: "New York, NY",
         isUs: true,
         isRemote: false,
-        firstPublishedAt: "2026-11-10T00:00:00Z",
+        firstPublishedAt: "2024-01-01T00:00:00Z",
         updatedAt: "2026-11-10T00:00:00Z",
-        ageDays: 17,
+        ageDays: 1061,
         repostDeltaDays: 0,
         salary: null,
         isListed: true,
@@ -63,15 +63,15 @@ describe("auditCompany verifier", () => {
     ];
 
     const audit = auditCompany(TARGET, jobs, RECEIPT);
-    expect(audit.stale90Count).toBe(1);
-    expect(audit.stale180Count).toBe(1);
+    expect(audit.stale90_364Count).toBe(1);
+    expect(audit.evergreen365Count).toBe(1);
     expect(audit.repostedCount).toBe(1);
     expect(audit.usCompDisclosedPct).toBe(50);
     expect(audit.maxBandSpreadPct).toBe(80);
-    expect(audit.tags).toContain("zombie");
+    expect(audit.tags).toContain("stale");
+    expect(audit.tags).toContain("evergreen");
     expect(audit.tags).toContain("reposted");
     expect(audit.tags).toContain("wide-band");
-    expect(audit.tags).toContain("no-comp");
     expect(audit.findings.length).toBeGreaterThanOrEqual(3);
     for (const f of audit.findings) {
       expect(f.receipt.sha256).toHaveLength(64);
