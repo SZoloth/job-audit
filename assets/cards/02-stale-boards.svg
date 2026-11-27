@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#0e0e0d"/>
+  <rect x="36" y="36" width="1128" height="603" rx="20" fill="#161614" stroke="#2c2a26" stroke-width="2"/>
+  
+  <text x="80" y="100" font-family="Menlo, Monaco, monospace" font-size="18" fill="#f49c8a">// stale roles (open 90–364 days, excluding 1yr+ evergreen)</text>
+  <text x="80" y="162" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="42" fill="#f5f3ee">Where roles sit longest before you apply</text>
+  
+  <text x="80" y="239" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="22" fill="#f5f3ee">SpaceX</text>
+  <rect x="260" y="215" width="560" height="34" rx="7" fill="#242320"/>
+  <rect x="260" y="215" width="560" height="34" rx="7" fill="#f5d547"/>
+  <text x="840" y="239" font-family="Menlo, Monaco, monospace" font-size="19" fill="#f5f3ee">1,120 stale (39% of 2,889)</text>
+
+  <text x="80" y="295" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="22" fill="#f5f3ee">Anduril</text>
+  <rect x="260" y="271" width="560" height="34" rx="7" fill="#242320"/>
+  <rect x="260" y="271" width="428" height="34" rx="7" fill="#f5d547"/>
+  <text x="840" y="295" font-family="Menlo, Monaco, monospace" font-size="19" fill="#f5f3ee">857 stale (33% of 2,599)</text>
+
+  <text x="80" y="351" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="22" fill="#f5f3ee">Databricks</text>
+  <rect x="260" y="327" width="560" height="34" rx="7" fill="#242320"/>
+  <rect x="260" y="327" width="152" height="34" rx="7" fill="#f5d547"/>
+  <text x="840" y="351" font-family="Menlo, Monaco, monospace" font-size="19" fill="#f5f3ee">306 stale (35% of 882)</text>
+
+  <text x="80" y="407" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="22" fill="#f5f3ee">OpenAI</text>
+  <rect x="260" y="383" width="560" height="34" rx="7" fill="#242320"/>
+  <rect x="260" y="383" width="118" height="34" rx="7" fill="#f5d547"/>
+  <text x="840" y="407" font-family="Menlo, Monaco, monospace" font-size="19" fill="#f5f3ee">237 stale (27% of 876)</text>
+
+  <text x="80" y="463" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="22" fill="#f5f3ee">Anthropic</text>
+  <rect x="260" y="439" width="560" height="34" rx="7" fill="#242320"/>
+  <rect x="260" y="439" width="113" height="34" rx="7" fill="#f5d547"/>
+  <text x="840" y="463" font-family="Menlo, Monaco, monospace" font-size="19" fill="#f5f3ee">226 stale (36% of 634)</text>
+
+  <text x="80" y="519" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="22" fill="#f5f3ee">Stripe</text>
+  <rect x="260" y="495" width="560" height="34" rx="7" fill="#242320"/>
+  <rect x="260" y="495" width="84" height="34" rx="7" fill="#f5d547"/>
+  <text x="840" y="519" font-family="Menlo, Monaco, monospace" font-size="19" fill="#f5f3ee">168 stale (22% of 765)</text>
+
+
+  <line x1="80" y1="575" x2="1120" y2="575" stroke="#2c2a26" stroke-width="1.5"/>
+  <text x="80" y="610" font-family="Menlo, Monaco, monospace" font-size="16" fill="#8f8a80">Source: Public Greenhouse, Ashby &amp; Lever JSON · SHA-256 verified</text>
+  <rect x="915" y="586" width="205" height="34" rx="8" fill="#f5d547"/>
+  <text x="1017" y="609" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="17" fill="#0e0e0d">jobs.samzoloth.com</text>
+</svg>

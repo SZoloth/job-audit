@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675">
+  <rect width="1200" height="675" fill="#0e0e0d"/>
+  <rect x="36" y="36" width="1128" height="603" rx="20" fill="#161614" stroke="#2c2a26" stroke-width="2"/>
+  
+  <text x="80" y="100" font-family="Menlo, Monaco, monospace" font-size="18" fill="#f5d547">// pay transparency vs. "rubber-band" ranges</text>
+  <text x="80" y="162" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="42" fill="#f5f3ee">Widest single-role salary spreads in ATS JSON</text>
+  
+  <rect x="80" y="197" width="1040" height="50" rx="10" fill="#1f1e1b"/>
+  <text x="104" y="230" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="21" fill="#f5f3ee">Mercor</text>
+  <text x="270" y="230" font-family="Menlo, Monaco, monospace" font-size="16" fill="#a8a298">Software Engineer, Enterprise Applied AI ($130k–$500k)</text>
+  <rect x="975" y="208" width="125" height="28" rx="6" fill="#3a1d17"/>
+  <text x="1037" y="228" text-anchor="middle" font-family="Menlo, Monaco, monospace" font-weight="bold" font-size="16" fill="#f49c8a">+285% wide</text>
+
+  <rect x="80" y="261" width="1040" height="50" rx="10" fill="#1f1e1b"/>
+  <text x="104" y="294" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="21" fill="#f5f3ee">Anthropic</text>
+  <text x="270" y="294" font-family="Menlo, Monaco, monospace" font-size="16" fill="#a8a298">Performance Engineer ($280k–$850k)</text>
+  <rect x="975" y="272" width="125" height="28" rx="6" fill="#3a1d17"/>
+  <text x="1037" y="292" text-anchor="middle" font-family="Menlo, Monaco, monospace" font-weight="bold" font-size="16" fill="#f49c8a">+204% wide</text>
+
+  <rect x="80" y="325" width="1040" height="50" rx="10" fill="#1f1e1b"/>
+  <text x="104" y="358" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="21" fill="#f5f3ee">MongoDB</text>
+  <text x="270" y="358" font-family="Menlo, Monaco, monospace" font-size="16" fill="#a8a298">Senior IT Specialist, Executive Technology ($64k–$180k)</text>
+  <rect x="975" y="336" width="125" height="28" rx="6" fill="#3a1d17"/>
+  <text x="1037" y="356" text-anchor="middle" font-family="Menlo, Monaco, monospace" font-weight="bold" font-size="16" fill="#f49c8a">+181% wide</text>
+
+  <rect x="80" y="389" width="1040" height="50" rx="10" fill="#1f1e1b"/>
+  <text x="104" y="422" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="21" fill="#f5f3ee">OpenAI</text>
+  <text x="270" y="422" font-family="Menlo, Monaco, monospace" font-size="16" fill="#a8a298">Software Engineer, Build Systems / CI ($185k–$490k)</text>
+  <rect x="975" y="400" width="125" height="28" rx="6" fill="#3a1d17"/>
+  <text x="1037" y="420" text-anchor="middle" font-family="Menlo, Monaco, monospace" font-weight="bold" font-size="16" fill="#f49c8a">+165% wide</text>
+
+  <rect x="80" y="453" width="1040" height="50" rx="10" fill="#1f1e1b"/>
+  <text x="104" y="486" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="21" fill="#f5f3ee">Figma</text>
+  <text x="270" y="486" font-family="Menlo, Monaco, monospace" font-size="16" fill="#a8a298">Data Scientist, Marketing ($140k–$348k)</text>
+  <rect x="975" y="464" width="125" height="28" rx="6" fill="#3a1d17"/>
+  <text x="1037" y="484" text-anchor="middle" font-family="Menlo, Monaco, monospace" font-weight="bold" font-size="16" fill="#f49c8a">+149% wide</text>
+
+
+  <line x1="80" y1="575" x2="1120" y2="575" stroke="#2c2a26" stroke-width="1.5"/>
+  <text x="80" y="610" font-family="Menlo, Monaco, monospace" font-size="16" fill="#8f8a80">Source: Public Greenhouse, Ashby &amp; Lever JSON · SHA-256 verified</text>
+  <rect x="915" y="586" width="205" height="34" rx="8" fill="#f5d547"/>
+  <text x="1017" y="609" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="17" fill="#0e0e0d">jobs.samzoloth.com</text>
+</svg>
