@@ -12,7 +12,8 @@
     "crawl": "tsx src/cli.ts crawl",
     "bake": "tsx src/cli.ts bake",
     "verify": "tsx src/cli.ts verify",
-    "inspect": "tsx src/cli.ts inspect"
+    "inspect": "tsx src/cli.ts inspect",
+    "radar": "tsx src/cli.ts radar"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

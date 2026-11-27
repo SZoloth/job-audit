@@ -8,6 +8,7 @@ import { DEFAULT_TARGETS } from "./domain/targets.js";
 import type { BakedDataset, CompanyAudit, CompanyTarget } from "./domain/types.js";
 import { fetchJsonPolite, HostCircuitBreaker } from "./infra/http.js";
 import { saveSlimReceipt } from "./infra/receipts.js";
+import { findFreshPmRoles, type SlimReceiptFile } from "./radar/pm-radar.js";
 import { auditCompany, selectTopTraps } from "./verifier/audit.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -175,6 +176,35 @@ function runVerify(): void {
   );
 }
 
+function runRadar(args: string[]): void {
+  const daysIdx = args.indexOf("--days");
+  const maxAgeDays = daysIdx >= 0 && args[daysIdx + 1] ? Number(args[daysIdx + 1]) : 14;
+  const asJson = args.includes("--json");
+  if (!existsSync(DATASET_PATH)) throw new Error("No dataset.json. Run crawl first.");
+  const dataset = JSON.parse(readFileSync(DATASET_PATH, "utf8")) as BakedDataset;
+  const receipts: { company: string; data: SlimReceiptFile }[] = [];
+  for (const c of dataset.companies) {
+    const p = join(ROOT, "data", c.receipt.relPath);
+    if (!existsSync(p)) continue;
+    receipts.push({ company: c.name, data: JSON.parse(readFileSync(p, "utf8")) as SlimReceiptFile });
+  }
+  const hits = findFreshPmRoles(receipts, Number.isFinite(maxAgeDays) ? maxAgeDays : 14);
+  if (asJson) {
+    console.log(JSON.stringify({ maxAgeDays, count: hits.length, hits }, null, 2));
+    return;
+  }
+  console.log(`Fresh US PM roles (<= ${maxAgeDays}d old, excluding reposted reqs): ${hits.length}\n`);
+  for (const h of hits.slice(0, 30)) {
+    const comp =
+      h.salaryMin && h.salaryMax
+        ? `$${Math.round(h.salaryMin / 1000)}k–$${Math.round(h.salaryMax / 1000)}k`
+        : "no pay listed";
+    console.log(
+      `[${String(h.ageDays).padStart(2)}d] ${h.company.padEnd(16)} | ${h.title} (${h.location}) — ${comp}\n      ${h.url}`
+    );
+  }
+}
+
 const [cmd, ...rest] = process.argv.slice(2);
 switch (cmd) {
   case "crawl":
@@ -189,7 +219,10 @@ switch (cmd) {
   case "verify":
     runVerify();
     break;
+  case "radar":
+    runRadar(rest);
+    break;
   default:
-    console.log("Usage: job-audit <crawl|bake|inspect <slug> [--json]|verify>");
+    console.log("Usage: job-audit <crawl|bake|inspect <slug> [--json]|verify|radar [--days N] [--json]>");
     process.exit(1);
 }
