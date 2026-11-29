@@ -1,0 +1,927 @@
+{
+  "date": "2026-11-29",
+  "generatedAt": "2026-11-29T16:44:29.591Z",
+  "totalJobs": 20267,
+  "companies": [
+    {
+      "slug": "spacex",
+      "provider": "greenhouse",
+      "jobs": 2891,
+      "stale": 1136,
+      "evergreen": 0,
+      "reposted": 1525,
+      "usCompPct": 1,
+      "sha256": "1654c3218ae5e50f9c58ffa16ff64dc030c528bfd44eb100eb333dcdfb6c2df9"
+    },
+    {
+      "slug": "andurilindustries",
+      "provider": "greenhouse",
+      "jobs": 2598,
+      "stale": 859,
+      "evergreen": 173,
+      "reposted": 1295,
+      "usCompPct": 90,
+      "sha256": "4b9c184f99042bf697828cb5c064d3ca742effd589afef5cbfe97b852c4f3435"
+    },
+    {
+      "slug": "databricks",
+      "provider": "greenhouse",
+      "jobs": 889,
+      "stale": 309,
+      "evergreen": 161,
+      "reposted": 543,
+      "usCompPct": 93,
+      "sha256": "24578d0c1453963878083d7bd33381d53a7eae520d6eaed0eec0fbcaf2de7861"
+    },
+    {
+      "slug": "openai",
+      "provider": "ashby",
+      "jobs": 876,
+      "stale": 240,
+      "evergreen": 50,
+      "reposted": 0,
+      "usCompPct": 100,
+      "sha256": "90d92699f1e3051b13924cafa9ed3d0771bb54a778333033b93c83efb6cf286d"
+    },
+    {
+      "slug": "anthropic",
+      "provider": "greenhouse",
+      "jobs": 634,
+      "stale": 227,
+      "evergreen": 37,
+      "reposted": 178,
+      "usCompPct": 99,
+      "sha256": "8e3a2a7eb6b37574f53782939d80b44958020207864a91d897d1103b64043e84"
+    },
+    {
+      "slug": "stripe",
+      "provider": "greenhouse",
+      "jobs": 771,
+      "stale": 168,
+      "evergreen": 28,
+      "reposted": 306,
+      "usCompPct": 3,
+      "sha256": "827beeb9daf0d1c4236a9ad976ed893f800869804a21c202d73c2245d62613f8"
+    },
+    {
+      "slug": "datadog",
+      "provider": "greenhouse",
+      "jobs": 392,
+      "stale": 135,
+      "evergreen": 54,
+      "reposted": 194,
+      "usCompPct": 100,
+      "sha256": "55c78f2ff55ea581313b5b7b92d9896ad039f81c06d28ec450644afb055a9766"
+    },
+    {
+      "slug": "cloudflare",
+      "provider": "greenhouse",
+      "jobs": 532,
+      "stale": 126,
+      "evergreen": 17,
+      "reposted": 189,
+      "usCompPct": null,
+      "sha256": "66056f7a1a71a3ee81bf30906a9accced88c8d40828726a084722aa683e77175"
+    },
+    {
+      "slug": "waymo",
+      "provider": "greenhouse",
+      "jobs": 353,
+      "stale": 124,
+      "evergreen": 14,
+      "reposted": 151,
+      "usCompPct": 81,
+      "sha256": "359115ec08a4b1a045faad01f17361cc5898cb9c176baa2cfca3d35df69c8c37"
+    },
+    {
+      "slug": "doordashusa",
+      "provider": "greenhouse",
+      "jobs": 401,
+      "stale": 118,
+      "evergreen": 65,
+      "reposted": 196,
+      "usCompPct": 69,
+      "sha256": "2e2ceea2d80017ba1d83d5a7c570cae3c848c1f9123727401101fb88ef93edd2"
+    },
+    {
+      "slug": "xai",
+      "provider": "greenhouse",
+      "jobs": 300,
+      "stale": 112,
+      "evergreen": 26,
+      "reposted": 173,
+      "usCompPct": 35,
+      "sha256": "c947150ae07467a3e26a3c949e1c0e377e898a9a6b951b6b3cff17a38838ea7a"
+    },
+    {
+      "slug": "mongodb",
+      "provider": "greenhouse",
+      "jobs": 424,
+      "stale": 104,
+      "evergreen": 29,
+      "reposted": 182,
+      "usCompPct": 87,
+      "sha256": "0fbd412e1b5419dd15ef146b091340d1420a0247dc622d80619f1e71592c23b0"
+    },
+    {
+      "slug": "harvey",
+      "provider": "ashby",
+      "jobs": 387,
+      "stale": 98,
+      "evergreen": 8,
+      "reposted": 0,
+      "usCompPct": 100,
+      "sha256": "eaa554409ec2b6d05fbd51311febb5df9fd86bdb0ef03e31b436281a26407728"
+    },
+    {
+      "slug": "elastic",
+      "provider": "greenhouse",
+      "jobs": 376,
+      "stale": 84,
+      "evergreen": 0,
+      "reposted": 79,
+      "usCompPct": 95,
+      "sha256": "50f4c9419a2b0ae42c5b7952fb30d27fbdebb2e5a5f7391f0a32ea77e02842d8"
+    },
+    {
+      "slug": "brex",
+      "provider": "greenhouse",
+      "jobs": 262,
+      "stale": 81,
+      "evergreen": 9,
+      "reposted": 82,
+      "usCompPct": 96,
+      "sha256": "91e50abb504a4692713f07427b2b36020969506c2cf61d48db3f116702e8830c"
+    },
+    {
+      "slug": "samsara",
+      "provider": "greenhouse",
+      "jobs": 317,
+      "stale": 75,
+      "evergreen": 4,
+      "reposted": 100,
+      "usCompPct": 81,
+      "sha256": "1d737bb5cfbea355491c049e789087e9b0a0f900df29f567caf8dc5e895bab03"
+    },
+    {
+      "slug": "palantir",
+      "provider": "lever",
+      "jobs": 305,
+      "stale": 75,
+      "evergreen": 184,
+      "reposted": 0,
+      "usCompPct": 80,
+      "sha256": "c6fd3b3e9246a72b2ca348c347392090b7f270de7867b4d09c3e2dc388b2b4cf"
+    },
+    {
+      "slug": "crusoe",
+      "provider": "ashby",
+      "jobs": 301,
+      "stale": 74,
+      "evergreen": 1,
+      "reposted": 0,
+      "usCompPct": 85,
+      "sha256": "541d050d8c617224913bf359af39c92b8e06c92453686e73f4a8313b66575032"
+    },
+    {
+      "slug": "roblox",
+      "provider": "greenhouse",
+      "jobs": 257,
+      "stale": 74,
+      "evergreen": 4,
+      "reposted": 124,
+      "usCompPct": 96,
+      "sha256": "bd5ad509a959b6f83f6b08aa00b414058229aa5791aa1920e259137ed48e7aa6"
+    },
+    {
+      "slug": "sierra",
+      "provider": "ashby",
+      "jobs": 203,
+      "stale": 74,
+      "evergreen": 20,
+      "reposted": 0,
+      "usCompPct": 94,
+      "sha256": "19d0003f6f95f0d486fef070347b32a323dce73907da89352347856e756efbc0"
+    },
+    {
+      "slug": "okta",
+      "provider": "greenhouse",
+      "jobs": 360,
+      "stale": 73,
+      "evergreen": 11,
+      "reposted": 108,
+      "usCompPct": 97,
+      "sha256": "926f5b9325627241fb449086ab376edfd11208445338f15e55e88c331abc36d8"
+    },
+    {
+      "slug": "coinbase",
+      "provider": "greenhouse",
+      "jobs": 257,
+      "stale": 73,
+      "evergreen": 1,
+      "reposted": 80,
+      "usCompPct": 85,
+      "sha256": "5cc2a575e6cc73530dff55b55696829da025f605b35cd8a01b0fdfceca52464f"
+    },
+    {
+      "slug": "toast",
+      "provider": "greenhouse",
+      "jobs": 296,
+      "stale": 70,
+      "evergreen": 1,
+      "reposted": 67,
+      "usCompPct": 98,
+      "sha256": "f07a81c9f3f199e9604400f763d5fd9e1fe33164959c3853c91141237d435726"
+    },
+    {
+      "slug": "scaleai",
+      "provider": "greenhouse",
+      "jobs": 158,
+      "stale": 66,
+      "evergreen": 23,
+      "reposted": 107,
+      "usCompPct": 90,
+      "sha256": "c2c0d09178dadf912ea6c1524610c2bc63f8ed6372c8d4ba931d4a6c670e4837"
+    },
+    {
+      "slug": "cognition",
+      "provider": "ashby",
+      "jobs": 120,
+      "stale": 62,
+      "evergreen": 8,
+      "reposted": 0,
+      "usCompPct": 18,
+      "sha256": "3d6a0bd6e18c7f2ca1495c1548c148036eb94cb05c50f2908cae329d4edb9b5d"
+    },
+    {
+      "slug": "notion",
+      "provider": "ashby",
+      "jobs": 174,
+      "stale": 60,
+      "evergreen": 2,
+      "reposted": 0,
+      "usCompPct": 94,
+      "sha256": "6d8ad58df47be2a04ac6e7035a8ad64c23f02b1035dc4e90ce22a7a69be45392"
+    },
+    {
+      "slug": "affirm",
+      "provider": "greenhouse",
+      "jobs": 218,
+      "stale": 54,
+      "evergreen": 0,
+      "reposted": 54,
+      "usCompPct": 17,
+      "sha256": "5f4426feb2744e42515eec72a0e76961cfe712f233595e33019ebac28dae4859"
+    },
+    {
+      "slug": "ramp",
+      "provider": "ashby",
+      "jobs": 183,
+      "stale": 50,
+      "evergreen": 5,
+      "reposted": 0,
+      "usCompPct": 95,
+      "sha256": "4aba34c13d7d304e971acad75411a818bf32fbf729ac4e3d9003b1d7e7bf178b"
+    },
+    {
+      "slug": "perplexity",
+      "provider": "ashby",
+      "jobs": 150,
+      "stale": 50,
+      "evergreen": 6,
+      "reposted": 0,
+      "usCompPct": 99,
+      "sha256": "7160825b9b0a32141ec076cd15cc28493872bd76f31e6cb1fab030a0816d7170"
+    },
+    {
+      "slug": "fivetran",
+      "provider": "greenhouse",
+      "jobs": 200,
+      "stale": 47,
+      "evergreen": 2,
+      "reposted": 58,
+      "usCompPct": 81,
+      "sha256": "cbda07fbfa150f622b5255f754e04ca79043b762332afabe726a607f77780014"
+    },
+    {
+      "slug": "block",
+      "provider": "greenhouse",
+      "jobs": 183,
+      "stale": 44,
+      "evergreen": 1,
+      "reposted": 76,
+      "usCompPct": 82,
+      "sha256": "a869bec650783cefe084f0d7e3cad40133b96299635abb60dffe874504812a88"
+    },
+    {
+      "slug": "reddit",
+      "provider": "greenhouse",
+      "jobs": 149,
+      "stale": 44,
+      "evergreen": 7,
+      "reposted": 69,
+      "usCompPct": 99,
+      "sha256": "a2b6357d0089d586d231dc11eceb53c4a7ebaed0339123c8bd53ce8dcc3ad57e"
+    },
+    {
+      "slug": "airbnb",
+      "provider": "greenhouse",
+      "jobs": 200,
+      "stale": 39,
+      "evergreen": 4,
+      "reposted": 49,
+      "usCompPct": 98,
+      "sha256": "4a8e6ca9b511bf6ad979c07e1d41f39ac3c6735c0e72320a091bb99ac234a8a0"
+    },
+    {
+      "slug": "plaid",
+      "provider": "ashby",
+      "jobs": 144,
+      "stale": 37,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 98,
+      "sha256": "ff04853b4da44d09545c8bbea4d9d2297acd3e43b44f52de135633a717ac5a95"
+    },
+    {
+      "slug": "gleanwork",
+      "provider": "greenhouse",
+      "jobs": 121,
+      "stale": 37,
+      "evergreen": 25,
+      "reposted": 62,
+      "usCompPct": 97,
+      "sha256": "876ce316f1a9c2abcf265484463526251af91cbadee456e1a543ca30b8246328"
+    },
+    {
+      "slug": "mercor",
+      "provider": "ashby",
+      "jobs": 107,
+      "stale": 36,
+      "evergreen": 1,
+      "reposted": 0,
+      "usCompPct": 94,
+      "sha256": "a7098286f5b9228f85f4cc2231a51d04c5f1edc86995848dbc07b8c88524bf6b"
+    },
+    {
+      "slug": "figma",
+      "provider": "greenhouse",
+      "jobs": 140,
+      "stale": 34,
+      "evergreen": 21,
+      "reposted": 56,
+      "usCompPct": 89,
+      "sha256": "9bcf1c129dc80b51dc3fd855af2d78fd08ade02b547fe97b0aac4e41e07f014f"
+    },
+    {
+      "slug": "vercel",
+      "provider": "greenhouse",
+      "jobs": 85,
+      "stale": 34,
+      "evergreen": 9,
+      "reposted": 45,
+      "usCompPct": 82,
+      "sha256": "d5946b3b8c09187174576255e99e17e9c547b07fa9649d8b390aecb593381253"
+    },
+    {
+      "slug": "gitlab",
+      "provider": "greenhouse",
+      "jobs": 244,
+      "stale": 33,
+      "evergreen": 0,
+      "reposted": 46,
+      "usCompPct": 93,
+      "sha256": "5aa167b1f30f25d3c859f122f42b683a5fb04c46a75d62452927dc3b2fd23e9c"
+    },
+    {
+      "slug": "baseten",
+      "provider": "ashby",
+      "jobs": 112,
+      "stale": 32,
+      "evergreen": 9,
+      "reposted": 0,
+      "usCompPct": 97,
+      "sha256": "b4d44087f6479bbe0d9e1b7a3821afe243b9af2dceee22cb60887bbdf7fbe7b7"
+    },
+    {
+      "slug": "intercom",
+      "provider": "greenhouse",
+      "jobs": 135,
+      "stale": 31,
+      "evergreen": 32,
+      "reposted": 72,
+      "usCompPct": 100,
+      "sha256": "71028dcd028fc64482e4308831f45deeb002b2a4c964d03988699bd5e8237c01"
+    },
+    {
+      "slug": "robinhood",
+      "provider": "greenhouse",
+      "jobs": 162,
+      "stale": 29,
+      "evergreen": 7,
+      "reposted": 39,
+      "usCompPct": 85,
+      "sha256": "a2f2c6cfc5ea2b9c7d3a8680a65e4bd504badc0107e9fd78dab7a6d8e336133d"
+    },
+    {
+      "slug": "klaviyo",
+      "provider": "greenhouse",
+      "jobs": 124,
+      "stale": 29,
+      "evergreen": 0,
+      "reposted": 40,
+      "usCompPct": 98,
+      "sha256": "7fd5cc890ff62ca33aafa90d8d9adb4140322cb0e88a1f4d74803fae0b8c652a"
+    },
+    {
+      "slug": "langchain",
+      "provider": "ashby",
+      "jobs": 100,
+      "stale": 29,
+      "evergreen": 1,
+      "reposted": 0,
+      "usCompPct": 100,
+      "sha256": "377dcecd30a6284aacfc0bae8a8d85c80dde49bd15acfb074ec71272a05b7c68"
+    },
+    {
+      "slug": "lyft",
+      "provider": "greenhouse",
+      "jobs": 143,
+      "stale": 27,
+      "evergreen": 0,
+      "reposted": 30,
+      "usCompPct": 82,
+      "sha256": "fa66bba8ac23e497645041649b9396aa110ddb4ea3f5c0def6f7025a7f09ac02"
+    },
+    {
+      "slug": "cohere",
+      "provider": "ashby",
+      "jobs": 121,
+      "stale": 27,
+      "evergreen": 11,
+      "reposted": 0,
+      "usCompPct": 72,
+      "sha256": "6a7a56eb119d631d2012333d9ff05dead35bbea91986452884a1a6ab0cb46f04"
+    },
+    {
+      "slug": "suno",
+      "provider": "ashby",
+      "jobs": 58,
+      "stale": 26,
+      "evergreen": 5,
+      "reposted": 0,
+      "usCompPct": 96,
+      "sha256": "ce7261dbb1b948f858fd4a2522ee487fdf4e3349ce967003cff7a0e282ba4f81"
+    },
+    {
+      "slug": "duolingo",
+      "provider": "greenhouse",
+      "jobs": 54,
+      "stale": 25,
+      "evergreen": 0,
+      "reposted": 25,
+      "usCompPct": 93,
+      "sha256": "0e7d4863e166fb173ea98e482b5e82b373f76137c3f5fb7d73e7a1fd7e7ef942"
+    },
+    {
+      "slug": "instacart",
+      "provider": "greenhouse",
+      "jobs": 97,
+      "stale": 24,
+      "evergreen": 3,
+      "reposted": 23,
+      "usCompPct": 88,
+      "sha256": "e081f35636c795ca65cf4ba15a89493d0f2a8ab166ccf33564077148d635355e"
+    },
+    {
+      "slug": "grafanalabs",
+      "provider": "greenhouse",
+      "jobs": 137,
+      "stale": 23,
+      "evergreen": 1,
+      "reposted": 26,
+      "usCompPct": 82,
+      "sha256": "1dd511a9357d5cd56e1f8a371d9b62c416340b0f9cc166be4b2765b73f9474fc"
+    },
+    {
+      "slug": "asana",
+      "provider": "greenhouse",
+      "jobs": 107,
+      "stale": 23,
+      "evergreen": 3,
+      "reposted": 23,
+      "usCompPct": 100,
+      "sha256": "257ea4adb843fcb484cca82e6ea869b84a2210d3747670924d973ee28471bb09"
+    },
+    {
+      "slug": "gusto",
+      "provider": "greenhouse",
+      "jobs": 85,
+      "stale": 23,
+      "evergreen": 2,
+      "reposted": 31,
+      "usCompPct": 52,
+      "sha256": "fa4740f962abc1edb5de39c1627c2f1c7f7214a6dcbdb58aa767ca5001a72879"
+    },
+    {
+      "slug": "pinterest",
+      "provider": "greenhouse",
+      "jobs": 164,
+      "stale": 22,
+      "evergreen": 10,
+      "reposted": 38,
+      "usCompPct": 83,
+      "sha256": "8475397f5fcfa08989e81cd1448a76721caa9d02549ba4b930c0d23120c00a09"
+    },
+    {
+      "slug": "carta",
+      "provider": "greenhouse",
+      "jobs": 82,
+      "stale": 22,
+      "evergreen": 12,
+      "reposted": 48,
+      "usCompPct": 52,
+      "sha256": "92742bf799f334a3a765286ba032253fcd2299aa920fea605c8dee9bf901f067"
+    },
+    {
+      "slug": "ro",
+      "provider": "lever",
+      "jobs": 54,
+      "stale": 21,
+      "evergreen": 17,
+      "reposted": 0,
+      "usCompPct": 70,
+      "sha256": "d2e8e2157bda21f5cd80283f531660440f03855c1aa1511d066fd2127006be3d"
+    },
+    {
+      "slug": "supabase",
+      "provider": "ashby",
+      "jobs": 82,
+      "stale": 20,
+      "evergreen": 5,
+      "reposted": 0,
+      "usCompPct": 14,
+      "sha256": "1e2ea46b6026301bdbdf48fcd529bf1382041f72aa258e8cd4bfd1103fa8772c"
+    },
+    {
+      "slug": "owner",
+      "provider": "ashby",
+      "jobs": 49,
+      "stale": 20,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 71,
+      "sha256": "d066423090932f5f6ad0be662ba4dcffab4aa61e3d4e3599dd02c3478323c422"
+    },
+    {
+      "slug": "elevenlabs",
+      "provider": "ashby",
+      "jobs": 109,
+      "stale": 17,
+      "evergreen": 1,
+      "reposted": 0,
+      "usCompPct": 0,
+      "sha256": "a8455566b26745344ccb4e4ac7a32fc1a4ddbb749a2e687334caad9bc006df54"
+    },
+    {
+      "slug": "spotify",
+      "provider": "lever",
+      "jobs": 98,
+      "stale": 17,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 67,
+      "sha256": "6860a57feab65bcf5d5045249a44c1cb527ee1fb31498e3a2ee694713b867158"
+    },
+    {
+      "slug": "chime",
+      "provider": "greenhouse",
+      "jobs": 76,
+      "stale": 17,
+      "evergreen": 0,
+      "reposted": 20,
+      "usCompPct": 99,
+      "sha256": "1f3ccc1b89d42f1f8fec14a00a4d17a44c676982725da63cfef2ef62ecb07631"
+    },
+    {
+      "slug": "modal",
+      "provider": "ashby",
+      "jobs": 53,
+      "stale": 16,
+      "evergreen": 5,
+      "reposted": 0,
+      "usCompPct": 98,
+      "sha256": "0ae6a1fda05d8c89e3ba55b60d61d9aabb39a314aa9a29a28750a8d92cd2b982"
+    },
+    {
+      "slug": "twilio",
+      "provider": "greenhouse",
+      "jobs": 114,
+      "stale": 15,
+      "evergreen": 1,
+      "reposted": 22,
+      "usCompPct": 63,
+      "sha256": "97415f7dcdba492ec5e35dec8553de1b1d95c1cf42444edaad4ac8598881cd22"
+    },
+    {
+      "slug": "linear",
+      "provider": "ashby",
+      "jobs": 30,
+      "stale": 14,
+      "evergreen": 4,
+      "reposted": 0,
+      "usCompPct": 67,
+      "sha256": "2154f78e1abbaade58856f7c2f0e06d03fc962180ce28af7066b792b95dfe48d"
+    },
+    {
+      "slug": "chainguard",
+      "provider": "greenhouse",
+      "jobs": 104,
+      "stale": 13,
+      "evergreen": 2,
+      "reposted": 17,
+      "usCompPct": 64,
+      "sha256": "27dabe733e50fb5f9d9a1a453d3105852ee5105ca2da6c53d23bc29c9d6a0139"
+    },
+    {
+      "slug": "lambda",
+      "provider": "ashby",
+      "jobs": 101,
+      "stale": 13,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 99,
+      "sha256": "3effc7bf860578e42981aa80415dfb15363acb792a2b561c94ab86cd5fe0d324"
+    },
+    {
+      "slug": "mercury",
+      "provider": "greenhouse",
+      "jobs": 67,
+      "stale": 13,
+      "evergreen": 0,
+      "reposted": 15,
+      "usCompPct": 99,
+      "sha256": "9ab90055c4b2a9e8238f506df6edb6ef1c21cdb49c8190b2813c91551748c97f"
+    },
+    {
+      "slug": "vanta",
+      "provider": "ashby",
+      "jobs": 61,
+      "stale": 13,
+      "evergreen": 1,
+      "reposted": 0,
+      "usCompPct": 100,
+      "sha256": "6349ef7e26fb11926d1cd4ee5b73672447ecb59265478b6dd886abfbadfc496d"
+    },
+    {
+      "slug": "arizeai",
+      "provider": "greenhouse",
+      "jobs": 20,
+      "stale": 12,
+      "evergreen": 2,
+      "reposted": 12,
+      "usCompPct": 92,
+      "sha256": "490ba837cee56d08fbb079e6aaafd671ac625cbc67091be75d6ad574d10b5f86"
+    },
+    {
+      "slug": "tavus",
+      "provider": "ashby",
+      "jobs": 19,
+      "stale": 12,
+      "evergreen": 1,
+      "reposted": 0,
+      "usCompPct": 11,
+      "sha256": "93b20eb371162d415ecfa3f919a702fd9adc511b2db5038bf83c5d35deeef248"
+    },
+    {
+      "slug": "zip",
+      "provider": "ashby",
+      "jobs": 112,
+      "stale": 11,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 100,
+      "sha256": "e067b55973536c0b760c62b5946130f13a4bd3084a75b448490a122fc4f07d19"
+    },
+    {
+      "slug": "anyscale",
+      "provider": "ashby",
+      "jobs": 24,
+      "stale": 11,
+      "evergreen": 1,
+      "reposted": 0,
+      "usCompPct": 100,
+      "sha256": "71fbaa51ef536ac0af708edff6b934afa861a42311c29c44678466fcd05d19c9"
+    },
+    {
+      "slug": "replit",
+      "provider": "ashby",
+      "jobs": 38,
+      "stale": 10,
+      "evergreen": 1,
+      "reposted": 0,
+      "usCompPct": 94,
+      "sha256": "ddf2f2cf8c4cf6000728a7d454bbd36bc1ae398e320869c753f33de3c02bfd95"
+    },
+    {
+      "slug": "mixpanel",
+      "provider": "greenhouse",
+      "jobs": 41,
+      "stale": 8,
+      "evergreen": 0,
+      "reposted": 14,
+      "usCompPct": 100,
+      "sha256": "bbad2960cbc56ec11426970581aed8890a39d285e9f3db987e775454d3dea8b7"
+    },
+    {
+      "slug": "character",
+      "provider": "ashby",
+      "jobs": 13,
+      "stale": 8,
+      "evergreen": 5,
+      "reposted": 0,
+      "usCompPct": 100,
+      "sha256": "476cedf20fd1bbee1cec945b191a8180c26a389b43bb74c907b9df0bd5e19b74"
+    },
+    {
+      "slug": "mutiny",
+      "provider": "ashby",
+      "jobs": 7,
+      "stale": 7,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 86,
+      "sha256": "97a14fa9e4fdc52cb8eb61f7672d3714f86527e8f13d7e8176e19376181cc684"
+    },
+    {
+      "slug": "peloton",
+      "provider": "greenhouse",
+      "jobs": 40,
+      "stale": 6,
+      "evergreen": 0,
+      "reposted": 8,
+      "usCompPct": 100,
+      "sha256": "1de6214ebfe3966a0338da80d7b3dcb709c774d91ea3e251935fdc26c8f2e425"
+    },
+    {
+      "slug": "discord",
+      "provider": "greenhouse",
+      "jobs": 30,
+      "stale": 6,
+      "evergreen": 1,
+      "reposted": 8,
+      "usCompPct": 96,
+      "sha256": "79419e495bbffccdfe7cdae124bfc3cafc1b4ef266138e8069460e53110e269f"
+    },
+    {
+      "slug": "wealthfront",
+      "provider": "lever",
+      "jobs": 19,
+      "stale": 6,
+      "evergreen": 5,
+      "reposted": 0,
+      "usCompPct": 84,
+      "sha256": "cf69184e78976a826f8806f3dc75a4efec356dca1fd99c920c91ca7af04d9585"
+    },
+    {
+      "slug": "squarespace",
+      "provider": "greenhouse",
+      "jobs": 20,
+      "stale": 5,
+      "evergreen": 1,
+      "reposted": 8,
+      "usCompPct": 100,
+      "sha256": "197c8c8f21c9781d0ceca5496eca5aec61a8b202f47d2da9d609b2f7a6095d16"
+    },
+    {
+      "slug": "pika",
+      "provider": "ashby",
+      "jobs": 17,
+      "stale": 5,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 6,
+      "sha256": "326d2aa5a9f249cb4c5bfebca29ebeaf474d3c676a4bb5509783a20b01feb0bd"
+    },
+    {
+      "slug": "outreach",
+      "provider": "lever",
+      "jobs": 15,
+      "stale": 4,
+      "evergreen": 2,
+      "reposted": 0,
+      "usCompPct": 100,
+      "sha256": "bbab86554d3f9c519cc195679280df6e866291e31f35d2da8468b3a44e29f2ef"
+    },
+    {
+      "slug": "revenuecat",
+      "provider": "ashby",
+      "jobs": 11,
+      "stale": 3,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 100,
+      "sha256": "e92b566f862426cd6f0e09f63355ce0e13e9abaef55e6d7f3ae5e3ccd3ea4e6a"
+    },
+    {
+      "slug": "cockroachlabs",
+      "provider": "greenhouse",
+      "jobs": 11,
+      "stale": 3,
+      "evergreen": 1,
+      "reposted": 2,
+      "usCompPct": 100,
+      "sha256": "31d19cb085a7fce1cb1f2f36e97feaa07183bf19e27f0be3841901e4bd034bcb"
+    },
+    {
+      "slug": "dropbox",
+      "provider": "greenhouse",
+      "jobs": 51,
+      "stale": 2,
+      "evergreen": 2,
+      "reposted": 6,
+      "usCompPct": 100,
+      "sha256": "42f68378c07cf390e1965b89a479718a5c5888c2d9a0f34d1e88a64919d6a193"
+    },
+    {
+      "slug": "substack",
+      "provider": "ashby",
+      "jobs": 20,
+      "stale": 2,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 100,
+      "sha256": "a43c16d33a367f6f41d078753165f978c045d5b8083614ea11ecee09a91c50ca"
+    },
+    {
+      "slug": "posthog",
+      "provider": "ashby",
+      "jobs": 9,
+      "stale": 2,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 0,
+      "sha256": "370ce665b2d316bfadb60789a39d7a889c7f22c1381eb1f086d74b5d59e80abb"
+    },
+    {
+      "slug": "calendly",
+      "provider": "greenhouse",
+      "jobs": 4,
+      "stale": 2,
+      "evergreen": 0,
+      "reposted": 2,
+      "usCompPct": 100,
+      "sha256": "66dd9649d0af6b0cdc2034b067dafe2f75ef787f124f45bb3c9ae1f4d17f446b"
+    },
+    {
+      "slug": "imprint",
+      "provider": "ashby",
+      "jobs": 22,
+      "stale": 1,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 91,
+      "sha256": "70307d11884e806edf54ddd0562d9e1f87eba2de845040b96e6686fb412ccb59"
+    },
+    {
+      "slug": "airtable",
+      "provider": "greenhouse",
+      "jobs": 7,
+      "stale": 1,
+      "evergreen": 1,
+      "reposted": 2,
+      "usCompPct": 100,
+      "sha256": "fcd086cc10731184b9213aa068fcd2d20b7d1ee9c60dd720205d0f01cb06a135"
+    },
+    {
+      "slug": "writer",
+      "provider": "ashby",
+      "jobs": 45,
+      "stale": 0,
+      "evergreen": 0,
+      "reposted": 0,
+      "usCompPct": 100,
+      "sha256": "c57c54202b7118ce840b3ed19bf1df52afffbde1925f168a0317173683d5c880"
+    },
+    {
+      "slug": "coursera",
+      "provider": "greenhouse",
+      "jobs": 34,
+      "stale": 0,
+      "evergreen": 0,
+      "reposted": 2,
+      "usCompPct": 70,
+      "sha256": "9336b516b5d5651bcb5f93b4e201cd73d9a620636142185bd2fed79e76e91e58"
+    },
+    {
+      "slug": "hightouch",
+      "provider": "ashby",
+      "jobs": 1,
+      "stale": 0,
+      "evergreen": 1,
+      "reposted": 0,
+      "usCompPct": 0,
+      "sha256": "a58f869f448d1ac13185629e0289f20953cfd5e7e066e6ac197da0e24b5ee65b"
+    }
+  ]
+}
