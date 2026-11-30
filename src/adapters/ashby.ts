@@ -1,3 +1,4 @@
+import { findAiPledge } from "../domain/ai-pledge.js";
 import type { AtsAdapter, CompanyTarget, NormalizedJob, SalaryRange } from "../domain/types.js";
 import { computeSpreadPct, daysBetween, isUsLocation, parseUsdSalaryRange } from "./salary.js";
 
@@ -17,6 +18,7 @@ interface AshbyJob {
   publishedAt?: string | null;
   jobUrl?: string;
   descriptionPlain?: string;
+  descriptionHtml?: string;
   address?: { postalAddress?: { addressCountry?: string | null } };
   compensation?: {
     compensationTierSummary?: string | null;
@@ -68,6 +70,7 @@ export const ashbyAdapter: AtsAdapter = {
       const location = j.location ?? "";
       const country = j.address?.postalAddress?.addressCountry ?? null;
       const publishedAt = j.publishedAt ?? null;
+      const aiPledgeText = findAiPledge("ashby", j);
       return {
         id: String(j.id ?? ""),
         requisitionId: null,
@@ -85,7 +88,8 @@ export const ashbyAdapter: AtsAdapter = {
         repostDeltaDays: null,
         salary: extractAshbySalary(j),
         isListed: j.isListed !== false,
-        aiScreeningMentioned: false,
+        aiScreeningMentioned: Boolean(aiPledgeText),
+        ...(aiPledgeText ? { aiPledgeText } : {}),
       };
     });
   },

@@ -1,6 +1,8 @@
 // Vercel Serverless Function: GET /api/check?url=<greenhouse|ashby|lever job URL>
 // Zero external dependencies; reads public ATS JSON directly.
 
+import { findAiPledge } from "../src/domain/ai-pledge.js";
+
 const ALLOWED_GH_HOSTS = new Set([
   "boards.greenhouse.io",
   "job-boards.greenhouse.io",
@@ -8,6 +10,7 @@ const ALLOWED_GH_HOSTS = new Set([
   "job-boards.eu.greenhouse.io",
 ]);
 const SAFE_TOKEN = /^[a-z0-9_-]{1,100}$/i;
+const SAFE_SLUG = /^(?=.{1,100}$)[a-z0-9_-]+(?:\.[a-z0-9_-]+)*$/i;
 
 export function parseJobUrl(raw) {
   let u;
@@ -24,19 +27,19 @@ export function parseJobUrl(raw) {
     const jobsIdx = parts.indexOf("jobs");
     const slug = jobsIdx >= 1 ? parts[jobsIdx - 1] : null;
     const jobId = jobsIdx >= 1 ? parts[jobsIdx + 1] : null;
-    if (slug && jobId && SAFE_TOKEN.test(slug) && SAFE_TOKEN.test(jobId)) {
+    if (slug && jobId && SAFE_SLUG.test(slug) && SAFE_TOKEN.test(jobId)) {
       return { provider: "greenhouse", slug, jobId };
     }
   }
   if (host === "jobs.ashbyhq.com" && parts.length >= 2) {
     const [slug, jobId] = parts;
-    if (SAFE_TOKEN.test(slug) && SAFE_TOKEN.test(jobId)) {
+    if (SAFE_SLUG.test(slug) && SAFE_TOKEN.test(jobId)) {
       return { provider: "ashby", slug, jobId };
     }
   }
   if (host === "jobs.lever.co" && parts.length >= 2) {
     const [slug, jobId] = parts;
-    if (SAFE_TOKEN.test(slug) && SAFE_TOKEN.test(jobId)) {
+    if (SAFE_SLUG.test(slug) && SAFE_TOKEN.test(jobId)) {
       return { provider: "lever", slug, jobId };
     }
   }
@@ -65,7 +68,7 @@ function parseSalary(text) {
     .replace(/&lt;/g, "<")
     .replace(/&gt;/g, ">")
     .replace(/&(mdash|ndash|#8212|#8211);/gi, "-")
-    .replace(/<[^>]+>/g, " ");
+    .replace(/<[^<>]+>/g, " ");
   const m = /\$\s*([1-9]\d{1,2}(?:,\d{3})+|\d{3}k)\s*(?:USD)?\s*(?:-|–|—|to)\s*\$?\s*([1-9]\d{1,2}(?:,\d{3})+|\d{3}k)/i.exec(dec);
   if (!m) return null;
   const toNum = (t) =>
@@ -143,6 +146,7 @@ export default async function handler(req, res) {
     }
 
     const { raw, pubIso, age } = match;
+    const aiPledgeText = findAiPledge(provider, raw) ?? null;
     const title = raw.title || raw.text || "Untitled role";
     const updIso = provider === "greenhouse" ? raw.updated_at : null;
     const refreshDelta =
@@ -191,6 +195,7 @@ export default async function handler(req, res) {
       refreshDeltaDays: refreshDelta,
       summary: parts.join(" "),
       salaryText,
+      aiPledgeText,
       companyStats: `${jobs.length} live roles · ${staleCount} stale · ${evgCount} evergreen`,
       sourceUrl,
     });

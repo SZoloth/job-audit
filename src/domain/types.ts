@@ -43,6 +43,7 @@ export interface NormalizedJob {
   readonly salary: SalaryRange | null;
   readonly isListed: boolean;
   readonly aiScreeningMentioned: boolean;
+  readonly aiPledgeText?: string;
 }
 
 export type AuditFlagKind =
@@ -88,6 +89,7 @@ export interface CompanyAudit {
   readonly maxBandSpreadPct: number | null;
   readonly widestBandExample: string | null;
   readonly unlistedCount: number;
+  readonly aiPledgeCount?: number;
   readonly isCleanBoard: boolean;
   readonly tags: readonly string[];
   readonly findings: readonly VerifiedFinding[];

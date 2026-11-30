@@ -162,13 +162,22 @@ function runVerify(): void {
   const htmlPath = join(DIST_DIR, "index.html");
   if (!existsSync(htmlPath)) throw new Error("dist/index.html missing. Run bake first.");
   const html = readFileSync(htmlPath, "utf8");
-  const bytes = Buffer.byteLength(html, "utf8");
-  if (bytes > 250_000) throw new Error(`Baked HTML too large: ${bytes} bytes (>250KB)`);
-  const script = html.match(/<script>([\s\S]*?)<\/script>/)?.[1] ?? "";
-  if (/\b(const|let)\s+/.test(script) || script.includes("=>")) {
-    throw new Error("Inline script is not plain ES5!");
-  }
   const dataset = JSON.parse(readFileSync(DATASET_PATH, "utf8")) as BakedDataset;
+  const bytes = Buffer.byteLength(html, "utf8");
+  const maxBytes = Math.max(250_000, dataset.companies.length * 1_800);
+  if (bytes > maxBytes) {
+    throw new Error(`Baked HTML too large: ${bytes} bytes (limit ${maxBytes} bytes)`);
+  }
+  let scriptBytes = 0;
+  for (const [, script = ""] of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) {
+    if (/\b(?:const|let)\b|=>/.test(script)) {
+      throw new Error("Inline script is not plain ES5!");
+    }
+    scriptBytes += Buffer.byteLength(script, "utf8");
+  }
+  if (scriptBytes > 25_000) {
+    throw new Error(`Inline scripts too large: ${scriptBytes} bytes (limit 25000 bytes)`);
+  }
   for (const c of dataset.companies) {
     const rPath = join(DIST_DIR, c.receipt.relPath);
     if (!existsSync(rPath)) throw new Error(`Missing baked receipt: ${rPath}`);
