@@ -30,8 +30,7 @@ function summarizeCompany(c: CompanyAudit): string {
   return parts.join(" · ");
 }
 
-function renderCompanyRow(c: CompanyAudit, rank: number): string {
-  assertValidReceipt(c.receipt, c.slug);
+function renderCompanyRow(c: CompanyAudit): string {
   const badge = c.isCleanBoard
     ? `<span class="w ok">Clean board</span>`
     : c.stale90_364Count >= 25
@@ -66,17 +65,21 @@ function renderCompanyRow(c: CompanyAudit, rank: number): string {
       `<p class="how">Salary spread: median <b>${c.medianBandSpreadPct ?? 0}%</b>, widest: ${esc(c.widestBandExample)}.</p>`
     );
   }
+  const pledgeCount = c.aiPledgeCount ?? 0;
+  if (pledgeCount > 0) {
+    lines.push(
+      `<p class="how"><b>${pledgeCount}</b> ${pledgeCount === 1 ? "posting states" : "postings state"} a restriction on AI use in hiring.</p>`
+    );
+  }
   const checked = esc(c.receipt.fetchedAt.replace("T", " ").slice(0, 16) + " UTC");
   const hashShort = esc(c.receipt.sha256.slice(0, 12));
+  const slug = esc(c.slug);
 
-  return `    <li data-id="${esc(c.slug)}" data-rank="${rank}" data-k="${esc(c.name.toLowerCase())} ${esc(c.slug)} ${esc(c.provider)}" data-how="${esc(c.tags.join(" "))}">
-      <details><summary><span class="s">${esc(c.name)}</span>${badge}<i class="chev" aria-hidden="true"></i><span class="d">${summarizeCompany(c)}</span></summary>
-      <div class="more">${lines.join("")}<div class="acts"><a class="go" href="${esc(c.boardUrl)}" rel="noopener" target="_blank">Careers page</a><a class="rcpt" href="${esc(c.receipt.relPath)}" rel="noopener" target="_blank">JSON receipt (${hashShort})</a></div><p class="meta"><span>Source: ${esc(c.provider)} API</span><span>Checked ${checked}</span></p></div></details>
-    </li>`;
+  return `<li data-k="${esc(c.provider)}" data-how="${esc(c.tags.join(" "))}"><details data-id="${slug}"><summary><span class="s">${esc(c.name)}</span>${badge}<span class="d">${summarizeCompany(c)}</span></summary>`
+    + `<div class="more">${lines.join("")}<div class="acts"><a class="go" href="${esc(c.boardUrl)}" rel="noopener" target="_blank">Careers page</a><a class="rcpt" href="${esc(c.receipt.relPath)}" rel="noopener" target="_blank">JSON receipt (${hashShort})</a><button type="button" class="rcpt copy" data-copy-link="${slug}">Copy scorecard link</button></div><p class="meta"><span>Source: ${esc(c.provider)} API</span><span>Checked ${checked}</span></p></div></details></li>`;
 }
 
-function renderTrapRow(t: VerifiedFinding, rank: number): string {
-  assertValidReceipt(t.receipt, t.id);
+function renderTrapRow(t: VerifiedFinding): string {
   const hashShort = esc(t.receipt.sha256.slice(0, 12));
   const checked = esc(t.receipt.fetchedAt.replace("T", " ").slice(0, 16) + " UTC");
   const badgeClass = t.kind === "evergreen-pipeline" ? "info" : "trap";
@@ -90,10 +93,8 @@ function renderTrapRow(t: VerifiedFinding, rank: number): string {
           : t.kind === "missing-us-comp"
             ? "No US pay"
             : "Stale";
-  return `    <li data-id="${esc(t.id)}" data-rank="${rank}" data-k="${esc(t.company.toLowerCase())} ${esc(t.slug)} ${esc(t.kind)}" data-how="trap" data-trap="">
-      <details><summary><span class="s">${esc(t.company)}</span><span class="w ${badgeClass}">${badgeLabel}</span><i class="chev" aria-hidden="true"></i><span class="d">${esc(t.headline)}</span></summary>
-      <div class="more"><p class="how">${esc(t.detail)}</p><div class="acts"><a class="go" href="${esc(t.jobUrl)}" rel="noopener" target="_blank">View posting</a><a class="rcpt" href="${esc(t.receipt.relPath)}" rel="noopener" target="_blank">JSON receipt (${hashShort})</a></div><p class="meta"><span>Flag: ${esc(t.kind)}</span><span>Checked ${checked}</span></p></div></details>
-    </li>`;
+  return `<li data-k="${esc(t.slug)} ${esc(t.kind)}" data-trap><details><summary><span class="s">${esc(t.company)}</span><span class="w ${badgeClass}">${badgeLabel}</span><span class="d">${esc(t.headline)}</span></summary>`
+    + `<div class="more"><p class="how">${esc(t.detail)}</p><div class="acts"><a class="go" href="${esc(t.jobUrl)}" rel="noopener" target="_blank">View posting</a><a class="rcpt" href="${esc(t.receipt.relPath)}" rel="noopener" target="_blank">JSON receipt (${hashShort})</a></div><p class="meta"><span>Flag: ${esc(t.kind)}</span><span>Checked ${checked}</span></p></div></details></li>`;
 }
 
 // Plain ES5 syntax on purpose: works in old in-app webviews (X, LinkedIn, iOS).
@@ -111,27 +112,54 @@ const CLIENT_ES5 = `(function () {
   var mainUl = groupsEl.querySelector('.grp[data-key="companies"] ul');
   var how = 'all';
   var OTHERS = 6;
+  var linkedSlug = readCompanySlug();
+  var linkedRow = null;
 
   function norm(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
 
-  var rows = [].slice.call(groupsEl.querySelectorAll('li'));
-  rows.sort(function (a, b) { return Number(a.getAttribute('data-rank')) - Number(b.getAttribute('data-rank')); });
+  function readCompanySlug() {
+    var match = window.location.search.slice(1).match(/(?:^|&)company=([^&]+)/);
+    if (!match) return '';
+    try { return decodeURIComponent(match[1]).toLowerCase(); } catch (e) { return ''; }
+  }
 
+  function replaceCompanyUrl(slug) {
+    var loc = window.location;
+    var path = loc.pathname + (slug ? '?company=' + encodeURIComponent(slug) : '');
+    try { window.history.replaceState(null, '', path); } catch (e) {}
+    var origin = loc.origin && loc.origin !== 'null' ? loc.origin : loc.protocol + '//' + loc.host;
+    return origin + path;
+  }
+
+  function exitCompanyLink() {
+    linkedRow = null;
+    if (readCompanySlug()) replaceCompanyUrl('');
+  }
+
+  var rows = [].slice.call(groupsEl.querySelectorAll('li'));
   rows.forEach(function (li) {
     li._home = !mainUl || li.hasAttribute('data-trap') ? li.parentNode : mainUl;
     li._tags = (li.getAttribute('data-how') || '').split(' ');
+    li._details = li.querySelector('details');
+    var slug = li._details.getAttribute('data-id') || '';
+    var name = li.querySelector('.s');
     var d = li.querySelector('.d');
-    li._text = norm(li.getAttribute('data-k') + ' ' + (d ? d.textContent : ''));
-    li._store = norm(li.getAttribute('data-k'));
+    li._store = norm((name ? name.textContent : '') + ' ' + slug + ' ' + li.getAttribute('data-k'));
+    li._text = li._store + norm(d ? d.textContent : '');
+    if (linkedSlug && slug.toLowerCase() === linkedSlug) linkedRow = li;
   });
 
   function apply(fromSearch) {
     var term = norm(q.value);
-    if (term) {
-      var byStore = rows.some(function (li) { return li._store.indexOf(term) >= 0; });
+    if (linkedRow || term) {
       var hits = [];
       var rest = [];
-      rows.forEach(function (li) { ((byStore ? li._store : li._text).indexOf(term) >= 0 ? hits : rest).push(li); });
+      if (linkedRow) {
+        hits.push(linkedRow);
+      } else {
+        var byStore = rows.some(function (li) { return li._store.indexOf(term) >= 0; });
+        rows.forEach(function (li) { ((byStore ? li._store : li._text).indexOf(term) >= 0 ? hits : rest).push(li); });
+      }
       var others = hits.length < 3 ? rest.slice(0, OTHERS) : [];
       rows.forEach(function (li) { li.hidden = true; li._home.appendChild(li); });
       hits.forEach(function (li) { li.hidden = false; res.appendChild(li); });
@@ -141,8 +169,8 @@ const CLIENT_ES5 = `(function () {
       more.hidden = sep.hidden = !others.length;
       empty.hidden = !!hits.length;
       if (!hits.length) empty.textContent = 'Nothing on this list for "' + q.value.trim() + '". Paste its job URL above to check live.';
-      var one = hits.length === 1 ? hits[0].querySelector('details') : null;
-      rows.forEach(function (li) { var d = li.querySelector('details'); if (d !== one && fromSearch) d.open = false; });
+      var one = hits.length === 1 ? hits[0]._details : null;
+      if (fromSearch) rows.forEach(function (li) { if (li._details !== one) li._details.open = false; });
       if (one) one.open = true;
     } else {
       var any = false;
@@ -160,15 +188,20 @@ const CLIENT_ES5 = `(function () {
       more.hidden = true;
       sep.hidden = true;
       empty.hidden = true;
-      if (fromSearch) rows.forEach(function (li) { li.querySelector('details').open = false; });
+      if (fromSearch) rows.forEach(function (li) { li._details.open = false; });
     }
     if (clear) clear.hidden = !q.value;
-    if (chips) chips.hidden = !!term;
+    if (chips) chips.hidden = !!(term || linkedRow);
   }
 
-  q.addEventListener('input', function () { apply(true); });
+  q.addEventListener('input', function () { exitCompanyLink(); apply(true); });
   q.addEventListener('keydown', function (e) { if (e.key === 'Enter') q.blur(); });
-  if (clear) clear.addEventListener('click', function () { q.value = ''; apply(true); q.focus(); });
+  if (clear) clear.addEventListener('click', function () {
+    q.value = '';
+    exitCompanyLink();
+    apply(true);
+    q.focus();
+  });
 
   if (chips) {
     chips.hidden = false;
@@ -187,12 +220,44 @@ const CLIENT_ES5 = `(function () {
   function onToggle(e) {
     var d = e.target;
     if (!d.open || d.className === 'tbox') return;
-    rows.forEach(function (li) { var x = li.querySelector('details'); if (x !== d) x.open = false; });
+    rows.forEach(function (li) { if (li._details !== d && li._details.open) li._details.open = false; });
+  }
+
+  function onCopyLink(e) {
+    var button = e.target;
+    var slug = button.getAttribute && button.getAttribute('data-copy-link');
+    if (!slug) return;
+    var url = replaceCompanyUrl(slug);
+    function copyManually() {
+      var actions = button.parentNode;
+      var input = actions.querySelector('.share-url');
+      if (!input) {
+        input = document.createElement('input');
+        input.className = 'share-url';
+        input.readOnly = true;
+        input.setAttribute('aria-label', 'Scorecard link');
+        actions.appendChild(input);
+      }
+      input.value = url;
+      input.focus();
+      input.select();
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(function () {
+        button.textContent = 'Link copied';
+        window.setTimeout(function () { button.textContent = 'Copy scorecard link'; }, 2000);
+      }, copyManually);
+    } else {
+      copyManually();
+    }
   }
 
   [groupsEl, res, more].forEach(function (el) {
-    if (el) el.addEventListener('toggle', onToggle, true);
+    if (!el) return;
+    el.addEventListener('toggle', onToggle, true);
+    el.addEventListener('click', onCopyLink);
   });
+  document.documentElement.className += ' js';
 
   // Instant URL grader (/api/check)
   var form = document.getElementById('gradeForm');
@@ -227,6 +292,12 @@ const CLIENT_ES5 = `(function () {
           bd.textContent = d.verdict || '';
           hdr.appendChild(st);
           hdr.appendChild(bd);
+          if (d.aiPledgeText) {
+            var pledge = document.createElement('span');
+            pledge.className = 'w info';
+            pledge.textContent = 'AI pledge';
+            hdr.appendChild(pledge);
+          }
           out.appendChild(hdr);
 
           var p1 = document.createElement('p');
@@ -239,6 +310,12 @@ const CLIENT_ES5 = `(function () {
             p2.className = 'how';
             p2.textContent = 'Pay range: ' + d.salaryText;
             out.appendChild(p2);
+          }
+          if (d.aiPledgeText) {
+            var policy = document.createElement('p');
+            policy.className = 'how';
+            policy.textContent = 'Posting says: “' + d.aiPledgeText + '”';
+            out.appendChild(policy);
           }
 
           var meta = document.createElement('p');
@@ -261,7 +338,9 @@ const CLIENT_ES5 = `(function () {
     });
   }
 
+  if (linkedRow) q.value = linkedRow._details.getAttribute('data-id');
   apply(false);
+  if (linkedRow && linkedRow._details.scrollIntoView) linkedRow._details.scrollIntoView();
 })();`;
 
 export function bakeHtml(dataset: BakedDataset): string {
@@ -276,9 +355,12 @@ export function bakeHtml(dataset: BakedDataset): string {
     (a, b) => b.stale90_364Count - a.stale90_364Count || b.jobsCount - a.jobsCount
   );
 
-  const companyRows = sortedCompanies.map((c, idx) => renderCompanyRow(c, idx + 1)).join("\n");
-  const trapRows = dataset.traps.map((t, idx) => renderTrapRow(t, 1000 + idx)).join("\n");
+  const companyRows = sortedCompanies.map(renderCompanyRow).join("\n");
+  const trapRows = dataset.traps.map(renderTrapRow).join("\n");
   const checkedDate = esc(dataset.generatedAt.slice(0, 10));
+  const aiPledgeChip = dataset.companies.some((c) => c.tags.includes("ai-pledge"))
+    ? `\n    <button type="button" data-how="ai-pledge" aria-pressed="false">AI pledge</button>`
+    : "";
 
   return `<!doctype html>
 <html lang="en">
@@ -316,7 +398,7 @@ h1{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
 .grader button{border:0;border-radius:12px;padding:0 15px;background:var(--ink);color:var(--surface);font:600 14px/1 inherit;cursor:pointer;white-space:nowrap}
 .grade{margin:0 0 14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);font-size:14px}
 .grade.err{border-color:var(--trapink);color:var(--trapink)}
-.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
+.gh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px}
 .search{position:relative;margin:0 0 12px}
 .search input{width:100%;padding:12px 38px 12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink);font:inherit;outline:none}
 .search input:focus{border-color:var(--accent)}
@@ -331,15 +413,16 @@ h2{margin:18px 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.05e
 details>summary{list-style:none;display:grid;grid-template-columns:1fr auto 16px;gap:4px 8px;padding:13px 14px;cursor:pointer;align-items:center}
 details>summary::-webkit-details-marker{display:none}
 .s{font-weight:600}
-.d{grid-column:1 / -1;color:var(--muted);font-size:14px}
+.d{grid-column:1 / -1;grid-row:2;color:var(--muted);font-size:14px}
 .d b{color:var(--ink);font-weight:600}
 .w{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
 .w.trap{background:var(--trapbg);color:var(--trapink)}
 .w.warn{background:var(--warnbg);color:var(--warnink)}
 .w.info{background:var(--infobg);color:var(--infoink)}
 .w.ok{background:var(--okbg);color:var(--okink)}
-.chev{width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
-details[open]>summary .chev{transform:rotate(-135deg)}
+.list summary::after{content:"";grid-column:3;grid-row:1;width:8px;height:8px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:rotate(45deg);transition:transform .15s}
+.list details[open]>summary::after{transform:rotate(-135deg)}
+details[data-id]{scroll-margin-top:16px}
 .more{padding:0 14px 14px;font-size:14px}
 .how{margin:0 0 8px;color:var(--ink)}
 .how a{color:var(--accent)}
@@ -347,6 +430,9 @@ details[open]>summary .chev{transform:rotate(-135deg)}
 .go,.rcpt{display:inline-block;padding:8px 12px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:600}
 .go{background:var(--ink);color:var(--surface)}
 .rcpt{background:var(--chip);color:var(--ink)}
+.copy{display:none;border:0;font-family:inherit;cursor:pointer}
+.js .copy{display:inline-block}
+.share-url{width:100%;padding:8px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font:inherit}
 .meta{margin:0;display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:12px}
 .meta a{color:var(--accent)}
 .tbox>summary{padding:12px 2px;font-weight:600;cursor:pointer;color:var(--trapink)}
@@ -375,7 +461,7 @@ details[open]>summary .chev{transform:rotate(-135deg)}
     <button type="button" data-how="reposted" aria-pressed="false">Refreshed reqs</button>
     <button type="button" data-how="wide-band" aria-pressed="false">Wide bands &ge;50%</button>
     <button type="button" data-how="no-comp" aria-pressed="false">Missing US pay</button>
-    <button type="button" data-how="clean" aria-pressed="false">Clean boards</button>
+    <button type="button" data-how="clean" aria-pressed="false">Clean boards</button>${aiPledgeChip}
   </div>
   <div class="groups" id="groups">
     <section class="grp" data-key="companies">

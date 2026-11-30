@@ -1,3 +1,4 @@
+import { findAiPledge } from "../domain/ai-pledge.js";
 import type { AtsAdapter, CompanyTarget, NormalizedJob } from "../domain/types.js";
 import { daysBetween, isUsLocation, parseUsdSalaryRange } from "./salary.js";
 
@@ -29,6 +30,7 @@ export const greenhouseAdapter: AtsAdapter = {
       const location = j.location?.name ?? "";
       const firstPublishedAt = j.first_published ?? null;
       const updatedAt = j.updated_at ?? null;
+      const aiPledgeText = findAiPledge("greenhouse", j);
       const updatedMs = updatedAt ? Date.parse(updatedAt) : Number.NaN;
       const repostDeltaDays =
         firstPublishedAt && !Number.isNaN(updatedMs)
@@ -52,7 +54,8 @@ export const greenhouseAdapter: AtsAdapter = {
         repostDeltaDays,
         salary: parseUsdSalaryRange(j.content ?? ""),
         isListed: true,
-        aiScreeningMentioned: Boolean(j.ai_disclaimer && j.ai_disclaimer.trim().length > 0),
+        aiScreeningMentioned: Boolean(j.ai_disclaimer?.trim() || aiPledgeText),
+        ...(aiPledgeText ? { aiPledgeText } : {}),
       };
     });
   },

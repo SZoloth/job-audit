@@ -46,6 +46,7 @@ export function saveSlimReceipt(params: {
       repostDeltaDays: j.repostDeltaDays,
       salary: j.salary,
       isListed: j.isListed,
+      aiPledgeText: j.aiPledgeText,
     })),
   };
 

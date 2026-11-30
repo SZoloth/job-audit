@@ -38,6 +38,7 @@ export function auditCompany(
   const evergreen365 = jobs.filter((j) => j.ageDays !== null && j.ageDays >= 365);
   const reposted = jobs.filter((j) => j.repostDeltaDays !== null && j.repostDeltaDays >= 60);
   const unlisted = jobs.filter((j) => !j.isListed);
+  const aiPledgeCount = jobs.filter((j) => j.aiPledgeText).length;
 
   const oldest = jobs
     .filter((j): j is NormalizedJob & { ageDays: number } => j.ageDays !== null)
@@ -155,6 +156,7 @@ export function auditCompany(
   if (maxBandSpreadPct !== null && maxBandSpreadPct >= 50) tags.push("wide-band");
   if (usCompDisclosedPct !== null && usCompDisclosedPct < 80) tags.push("no-comp");
   if (isCleanBoard) tags.push("clean");
+  if (aiPledgeCount > 0) tags.push("ai-pledge");
 
   return {
     name: target.name,
@@ -178,6 +180,7 @@ export function auditCompany(
     maxBandSpreadPct,
     widestBandExample,
     unlistedCount: unlisted.length,
+    aiPledgeCount,
     isCleanBoard,
     tags,
     findings,

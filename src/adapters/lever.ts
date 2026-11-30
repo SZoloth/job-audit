@@ -1,3 +1,4 @@
+import { findAiPledge } from "../domain/ai-pledge.js";
 import type { AtsAdapter, CompanyTarget, NormalizedJob, SalaryRange } from "../domain/types.js";
 import { computeSpreadPct, daysBetween, isUsLocation, parseUsdSalaryRange } from "./salary.js";
 
@@ -16,7 +17,10 @@ interface LeverJob {
     interval?: string;
   } | null;
   descriptionPlain?: string;
+  description?: string;
   additionalPlain?: string;
+  additional?: string;
+  lists?: { text?: string; content?: string }[];
 }
 
 function extractLeverSalary(j: LeverJob): SalaryRange | null {
@@ -51,6 +55,7 @@ export const leverAdapter: AtsAdapter = {
     return list.map((j): NormalizedJob => {
       const location = j.categories?.location ?? "";
       const createdIso = typeof j.createdAt === "number" ? new Date(j.createdAt).toISOString() : null;
+      const aiPledgeText = findAiPledge("lever", j);
       return {
         id: String(j.id ?? ""),
         requisitionId: null,
@@ -68,7 +73,8 @@ export const leverAdapter: AtsAdapter = {
         repostDeltaDays: null,
         salary: extractLeverSalary(j),
         isListed: true,
-        aiScreeningMentioned: false,
+        aiScreeningMentioned: Boolean(aiPledgeText),
+        ...(aiPledgeText ? { aiPledgeText } : {}),
       };
     });
   },

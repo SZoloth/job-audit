@@ -73,6 +73,7 @@ describe("ATS adapters (contract tests)", () => {
     expect(job.salary?.max).toBe(288000);
     expect(job.salary?.spreadPct).toBe(60);
     expect(job.aiScreeningMentioned).toBe(true);
+    expect(job.aiPledgeText).toBeUndefined();
   });
 
   it("normalizes Ashby jobs with structured compensation and isListed flag", () => {
@@ -148,5 +149,32 @@ describe("ATS adapters (contract tests)", () => {
     expect(job.isUs).toBe(true);
     expect(job.ageDays).toBe(179);
     expect(job.salary?.spreadPct).toBe(40);
+  });
+
+  it.each([
+    {
+      adapter: greenhouseAdapter,
+      posting: { jobs: [{ content: "&lt;p&gt;Please don&rsquo;t use &lt;b&gt;AI&lt;/b&gt; to complete this application.&lt;/p&gt;" }] },
+      pledge: "Please don't use AI to complete this application.",
+    },
+    {
+      adapter: ashbyAdapter,
+      posting: { jobs: [{ descriptionPlain: "We do not use artificial intelligence to screen applications." }] },
+      pledge: "We do not use artificial intelligence to screen applications.",
+    },
+    {
+      adapter: leverAdapter,
+      posting: [{ descriptionPlain: "Experience with generative AI.", additionalPlain: "AI-generated responses will not be accepted." }],
+      pledge: "AI-generated responses will not be accepted.",
+    },
+  ])("detects a posting's AI application policy on $adapter.provider", ({ adapter, posting, pledge }) => {
+    const [job] = adapter.normalize(posting, {
+      name: "Acme",
+      slug: "acme",
+      provider: adapter.provider,
+      boardUrl: "https://example.com/careers",
+    }, NOW);
+    expect(job?.aiScreeningMentioned).toBe(true);
+    expect(job?.aiPledgeText).toBe(pledge);
   });
 });
